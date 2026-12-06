@@ -1,5 +1,10 @@
 /* UI translations are separate from the explicitly Ukrainian seed meanings. */
 window.GCV_LOCALES = {
+ 'Аркуш — авто':['Sheet — automatic','Blatt — automatisch','Лист — автоматически'],
+ 'Перегляд друку':['Print preview','Druckvorschau','Предпросмотр печати'],
+ 'Аркушів для друку':['Sheets to print','Druckseiten','Листов для печати'],
+ 'Слів':['Words','Wörter','Слов'],
+ 'Авто підбирає кількість слів за розміром паперу й довжиною перекладів. Друкуй у масштабі 100% без колонтитулів.':['Automatic mode fits words to the paper size and translation lengths. Print at 100% scale without headers and footers.','Automatik passt die Wörter an Papiergröße und Übersetzungslänge an. Mit 100 % ohne Kopf- und Fußzeilen drucken.','Автоматический режим учитывает размер бумаги и длину переводов. Печатай в масштабе 100% без колонтитулов.'],
  'Обсяг перегляду':['Browse range','Ansichtsbereich','Диапазон просмотра'],
  'Усе ядро':['Whole core','Gesamter Kern','Всё ядро'],
  'Лише нові слова':['New words only','Nur zusätzliche Wörter','Только новые слова'],

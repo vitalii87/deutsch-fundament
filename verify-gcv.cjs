@@ -43,7 +43,7 @@ for(const lang of ['uk','en','de','ru']){
  c.I18N.setLanguage(lang);
  for(const paper of ['A4','A5']){
   run('state.paper='+JSON.stringify(paper));
-  for(const size of [10,30,60,100])for(let page=0;page<Math.ceil(500/size);page++){
+  for(const size of [30,60,90])for(let page=0;page<Math.ceil(500/size);page++){
    run('gcvState.pageSize='+size+';gcvState.page='+page);const html=run('renderGCV()');const count=Math.min(size,500-page*size);assert.equal((html.match(/data-gcv-id=/g)||[]).length,count);
    assert.equal((html.match(/data-gcv-print-id=/g)||[]).length,count,'Default print scope must match current page');
    if(['en','de'].includes(lang))assert(!/[А-Яа-яІіЇїЄєҐґ]/.test(strip(html)),'Untranslated '+lang+' '+page);
@@ -59,10 +59,20 @@ run("gcvState.range='new';gcvState.limit=500;gcvState.pageSize=60;gcvState.page=
 assert.equal((run('renderGCV()').match(/data-gcv-print-id=/g)||[]).length,200);
 run("gcvState.onlySelected=true;gcvState.selected.add('gcv-0330')");assert.equal((run('renderGCV()').match(/data-gcv-print-id=/g)||[]).length,1);
 const printOnly=run('gcvPrintList(gcvWords())');assert(!/<(?:button|select|input|h[1-6])\b|word-meta|gcv-legacy|gcv-example/.test(printOnly),'Printed list contains only words and meanings');assert(printOnly.includes('das Haus'));
+// Print packing fills each physical column without dropping, duplicating or clipping rows.
+const packed=run('gcvPack([1,2,3,4,5,6],[12,18,16,14,20,10],{columns:2,height:10})');
+assert.deepEqual(JSON.parse(JSON.stringify(packed.flat(2))),[1,2,3,4,5,6]);
+for(const sheet of packed)for(const column of sheet)assert(column.reduce((n,id)=>n+[12,18,16,14,20,10][id-1],0)<=10*96/25.4-1);
+assert.throws(()=>run('gcvPack([1],[2000])'),/Invalid print row height/);
+assert.equal(run('gcvPack([],[]).length'),0);
+run("gcvState.pageSize='sheet';gcvState.range='all';gcvState.limit=500;gcvState.page=0;gcvState.onlySelected=false;gcvState.printScope='page'");
+const autoPages=run('gcvScreenPages(gcvWords())');assert.equal(autoPages.flat().length,500);assert.equal(new Set(autoPages.flat().map(x=>x.entry.id)).size,500);
+for(let i=0;i<autoPages.length;i++){run('gcvState.page='+i);const html=run('renderGCV()');assert.equal((html.match(/data-gcv-id=/g)||[]).length,autoPages[i].length);assert.equal((html.match(/data-print-page=/g)||[]).length,1);}
+run("gcvState.pageSize=60;gcvState.range='new'");
 run("gcvState.onlySelected=false;saveGCV()");
 // Rehydration, corrupted/blocked storage, and storage writes never alter legacy progress.
 for(const value of [storage.get('fundament-gcv-v1'),'null','[]','broken']){
- const fixture={GCV_DATA:c.GCV_DATA,localStorage:{getItem:()=>value,setItem(){}}};fixture.window=fixture;vm.createContext(fixture);vm.runInContext(read('gcv-ui.js'),fixture);assert(vm.runInContext('gcvState.selected instanceof Set',fixture));if(value===storage.get('fundament-gcv-v1')){assert.equal(vm.runInContext("gcvState.progress['gcv-0027'].status",fixture),'known');assert.equal(vm.runInContext('gcvState.pageSize',fixture),60);assert.equal(vm.runInContext('gcvState.range',fixture),'new');}else assert.equal(vm.runInContext('gcvState.pageSize',fixture),30);
+ const fixture={GCV_DATA:c.GCV_DATA,localStorage:{getItem:()=>value,setItem(){}}};fixture.window=fixture;vm.createContext(fixture);vm.runInContext(read('gcv-ui.js'),fixture);assert(vm.runInContext('gcvState.selected instanceof Set',fixture));if(value===storage.get('fundament-gcv-v1')){assert.equal(vm.runInContext("gcvState.progress['gcv-0027'].status",fixture),'known');assert.equal(vm.runInContext('gcvState.pageSize',fixture),60);assert.equal(vm.runInContext('gcvState.range',fixture),'new');}else assert.equal(vm.runInContext('gcvState.pageSize',fixture),'sheet');
 }
 const blocked={GCV_DATA:c.GCV_DATA,localStorage:{getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}}};blocked.window=blocked;vm.createContext(blocked);vm.runInContext(read('gcv-ui.js'),blocked);vm.runInContext('saveGCV()',blocked);
 // Existing routes plus the new route resolve without changing the old selected words.

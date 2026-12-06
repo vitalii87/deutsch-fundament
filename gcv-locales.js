@@ -1,5 +1,6 @@
 /* UI translations are separate from the explicitly Ukrainian seed meanings. */
 window.GCV_LOCALES = {
+ 'Усі':['All','Alle','Все'],
  'Рівень матеріалів':['Material level','Niveaustufe','Уровень материалов'],
  'Усі рівні':['All levels','Alle Niveaus','Все уровни'],
  'Усі рівні A1–C1':['All levels A1–C1','Alle Niveaus A1–C1','Все уровни A1–C1'],

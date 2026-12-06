@@ -33,7 +33,7 @@ function renderReadySheet(){
 }
 function ruleDetails(s){return s.more?`<details class="rule-details no-print"><summary>Детальніше про правило</summary><p>${tagged(s.more)}</p><p class="details-print-note">На друк іде коротка нагадувалка вище; розгорнуте пояснення залишається на екрані.</p></details>`:'';}
 function renderLevelPanel(){
-  $('#level').value=state.levelFilter;
+  document.querySelectorAll('[data-level]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.level===state.levelFilter)));
   $('#level-note').textContent=state.levelFilter==='all'?'Усі рівні A1–C1':`${I18N.t('Лише рівень')} ${state.levelFilter}`;
   document.body.classList.toggle('library-view',state.module==='library');
   document.body.classList.toggle('ready-view',state.module==='ready');

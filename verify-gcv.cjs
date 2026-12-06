@@ -33,15 +33,19 @@ const category=seed.entries[0].category_uk;assert(c.GCV.visible({limit:500,categ
 run("persist();gcvState.limit=500;gcvState.selected.add('gcv-0027');gcvUpdateStatus('gcv-0027','known');gcvState.drafts['de-uk:uk:gcv-0027']='іти';saveGCV();");
 const after=JSON.parse(storage.get('fundament-v1'));for(const [k,v] of Object.entries(legacySaved))assert.deepEqual(after[k],v,'Lost legacy field '+k);
 const savedGCV=JSON.parse(storage.get('fundament-gcv-v1'));assert(savedGCV.selected.includes('gcv-0027'));assert.equal(savedGCV.progress['gcv-0027'].status,'known');assert.equal(savedGCV.drafts['de-uk:uk:gcv-0027'],'іти');
-run("state.query='';gcvState.limit=500;gcvState.view='cards'");
+run("state.query='';gcvState.limit=300;gcvState.range='new'");
+assert.equal(run('gcvWords().length'),200);assert.equal(run('gcvWords()[0].entry.learning_order'),101);assert.equal(run('gcvWords().at(-1).entry.learning_order'),300);
+run('gcvState.limit=500');assert.equal(run('gcvWords().length'),200);assert.equal(run('gcvWords()[0].entry.learning_order'),301);
+run('gcvState.limit=100');assert.equal(run('gcvWords().length'),100);assert.equal(run('gcvStart()'),1);
+run("state.query='';gcvState.limit=500;gcvState.range='all';gcvState.view='cards'");
 const strip=s=>s.replace(/<[^>]*>/g,' ').replace(/&[^;]+;/g,' ');
 for(const lang of ['uk','en','de','ru']){
  c.I18N.setLanguage(lang);
  for(const paper of ['A4','A5']){
   run('state.paper='+JSON.stringify(paper));
-  const count=paper==='A5'?5:10;
-  for(let page=0;page<500/count;page++){
-   run('gcvState.page='+page);const html=run('renderGCV()');assert.equal((html.match(/data-gcv-id=/g)||[]).length,count);
+  for(const size of [10,30,60,100])for(let page=0;page<Math.ceil(500/size);page++){
+   run('gcvState.pageSize='+size+';gcvState.page='+page);const html=run('renderGCV()');const count=Math.min(size,500-page*size);assert.equal((html.match(/data-gcv-id=/g)||[]).length,count);
+   assert.equal((html.match(/data-gcv-print-id=/g)||[]).length,count,'Default print scope must match current page');
    if(['en','de'].includes(lang))assert(!/[А-Яа-яІіЇїЄєҐґ]/.test(strip(html)),'Untranslated '+lang+' '+page);
    if(lang==='ru')assert(!/[іІїЇєЄґҐ]/.test(strip(html)),'Ukrainian in Russian '+page);
   }
@@ -51,9 +55,14 @@ for(const lang of ['uk','en','de','ru']){
  for(const mode of ['de-uk','uk-de','sentence','explain']){run('gcvState.mode='+JSON.stringify(mode));const html=run('renderGCV()');assert(html.includes('gcv-answer')&&html.includes('gcv-answer\"'),'Exercise '+mode);}
  run("gcvState.view='cards'");
 }
+run("gcvState.range='new';gcvState.limit=500;gcvState.pageSize=60;gcvState.page=0;gcvState.printScope='filtered'");
+assert.equal((run('renderGCV()').match(/data-gcv-print-id=/g)||[]).length,200);
+run("gcvState.onlySelected=true;gcvState.selected.add('gcv-0330')");assert.equal((run('renderGCV()').match(/data-gcv-print-id=/g)||[]).length,1);
+const printOnly=run('gcvPrintList(gcvWords())');assert(!/<(?:button|select|input|h[1-6])\b|word-meta|gcv-legacy|gcv-example/.test(printOnly),'Printed list contains only words and meanings');assert(printOnly.includes('das Haus'));
+run("gcvState.onlySelected=false;saveGCV()");
 // Rehydration, corrupted/blocked storage, and storage writes never alter legacy progress.
 for(const value of [storage.get('fundament-gcv-v1'),'null','[]','broken']){
- const fixture={GCV_DATA:c.GCV_DATA,localStorage:{getItem:()=>value,setItem(){}}};fixture.window=fixture;vm.createContext(fixture);vm.runInContext(read('gcv-ui.js'),fixture);assert(vm.runInContext('gcvState.selected instanceof Set',fixture));if(value===storage.get('fundament-gcv-v1'))assert.equal(vm.runInContext("gcvState.progress['gcv-0027'].status",fixture),'known');
+ const fixture={GCV_DATA:c.GCV_DATA,localStorage:{getItem:()=>value,setItem(){}}};fixture.window=fixture;vm.createContext(fixture);vm.runInContext(read('gcv-ui.js'),fixture);assert(vm.runInContext('gcvState.selected instanceof Set',fixture));if(value===storage.get('fundament-gcv-v1')){assert.equal(vm.runInContext("gcvState.progress['gcv-0027'].status",fixture),'known');assert.equal(vm.runInContext('gcvState.pageSize',fixture),60);assert.equal(vm.runInContext('gcvState.range',fixture),'new');}else assert.equal(vm.runInContext('gcvState.pageSize',fixture),30);
 }
 const blocked={GCV_DATA:c.GCV_DATA,localStorage:{getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}}};blocked.window=blocked;vm.createContext(blocked);vm.runInContext(read('gcv-ui.js'),blocked);vm.runInContext('saveGCV()',blocked);
 // Existing routes plus the new route resolve without changing the old selected words.

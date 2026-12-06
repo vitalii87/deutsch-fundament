@@ -1,5 +1,16 @@
 /* UI translations are separate from the explicitly Ukrainian seed meanings. */
 window.GCV_LOCALES = {
+ 'Обсяг перегляду':['Browse range','Ansichtsbereich','Диапазон просмотра'],
+ 'Усе ядро':['Whole core','Gesamter Kern','Всё ядро'],
+ 'Лише нові слова':['New words only','Nur zusätzliche Wörter','Только новые слова'],
+ 'Слів на сторінці':['Words per page','Wörter pro Seite','Слов на странице'],
+ 'Діапазон слів':['Word range','Wortbereich','Диапазон слов'],
+ 'Це порядок навчання, не рівень CEFR.':['This is the learning order, not a CEFR level.','Dies ist die Lernreihenfolge, keine GER-Stufe.','Это порядок изучения, не уровень CEFR.'],
+ 'Друкувати слова':['Words to print','Wörter zum Drucken','Печатать слова'],
+ 'Поточна сторінка':['Current page','Aktuelle Seite','Текущая страница'],
+ 'Усі за фільтрами':['All matching words','Alle gefilterten Wörter','Все слова по фильтрам'],
+ 'Для друку: лише слова й переклади без оформлення. Колонтитули браузера вимкни у вікні друку.':['Print: words and translations only, without page decoration. Disable browser headers and footers in the print dialog.','Druck: nur Wörter und Übersetzungen ohne Seitengestaltung. Kopf- und Fußzeilen im Druckdialog ausschalten.','Для печати: только слова и переводы без оформления. Отключи колонтитулы браузера в окне печати.'],
+ 'Друк GCV: лише слова й переклади. Обсяг обери у «Друкувати слова».':['GCV print: words and translations only. Choose the range under “Words to print”.','GCV-Druck: nur Wörter und Übersetzungen. Bereich unter „Wörter zum Drucken“ wählen.','Печать GCV: только слова и переводы. Выбери диапазон в «Печатать слова».'],
  'Лише множина':['Plural only','Nur Plural','Только множественное число'],
  'Мова перекладу':['Translation language','Übersetzungssprache','Язык перевода'],
  'Автоматично':['Automatic','Automatisch','Автоматически'],

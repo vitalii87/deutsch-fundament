@@ -6,6 +6,7 @@ let gcvSaved={};
 try {const value=JSON.parse(localStorage.getItem(gcvStorageKey)||'{}');if(value&&typeof value==='object'&&!Array.isArray(value))gcvSaved=value;}catch{}
 const gcvLimits=GCV_DATA.tiers.map(t=>t.cumulative_count);
 const gcvState={...gcvSaved,limit:gcvLimits.includes(gcvSaved.limit)?gcvSaved.limit:gcvLimits[0],pos:'all',category:'all',status:'all',view:'cards',page:0,onlySelected:false,mode:'de-uk',index:0,revealed:false,
+ range:gcvSaved.range==='new'?'new':'all',pageSize:[10,30,60,100].includes(gcvSaved.pageSize)?gcvSaved.pageSize:30,printScope:gcvSaved.printScope==='filtered'?'filtered':'page',
  selected:new Set(Array.isArray(gcvSaved.selected)?gcvSaved.selected.filter(x=>typeof x==='string'):[]),
  progress:gcvSaved.progress&&typeof gcvSaved.progress==='object'&&!Array.isArray(gcvSaved.progress)?gcvSaved.progress:{},
  drafts:gcvSaved.drafts&&typeof gcvSaved.drafts==='object'&&!Array.isArray(gcvSaved.drafts)?gcvSaved.drafts:{}};
@@ -16,7 +17,10 @@ function gcvTarget(){return ['uk','en','ru'].includes(gcvState.translationLangua
 function gcvGloss(entry,language=I18N.lang){return language==='uk'?(entry.translation_uk||entry.uk):language==='de'?(entry.display_de||entry.de||entry.definition_de):GCV_TRANSLATIONS[entry.id][language];}
 function gcvTranslated(entry){return `<span class="translation" lang="${I18N.lang}">${esc(gcvGloss(entry))}</span>`;}
 function gcvOptions(items,current){return items.map(([value,label])=>`<option value="${esc(value)}" ${String(current)===String(value)?'selected':''}>${gcvText(label)}</option>`).join('');}
-function gcvWords(){return GCV.visible({...gcvState,query:state.query}).filter(({entry:e})=>(!gcvState.onlySelected||gcvState.selected.has(e.id))&&(gcvState.status==='all'||(gcvState.progress[e.id]?.status||'new')===gcvState.status));}
+function gcvStart(){return gcvState.range==='new'?(gcvLimits.filter(n=>n<gcvState.limit).at(-1)||0)+1:1;}
+function gcvWords(){return GCV.visible({...gcvState,query:state.query}).filter(({entry:e})=>e.learning_order>=gcvStart()&&(!gcvState.onlySelected||gcvState.selected.has(e.id))&&(gcvState.status==='all'||(gcvState.progress[e.id]?.status||'new')===gcvState.status));}
+function gcvPage(words=gcvWords()){const pages=Math.max(1,Math.ceil(words.length/gcvState.pageSize));gcvState.page=Math.max(0,Math.min(gcvState.page,pages-1));return words.slice(gcvState.page*gcvState.pageSize,(gcvState.page+1)*gcvState.pageSize);}
+function gcvPrintList(words){return `<ul class="gcv-print-list">${words.map(({record:r,entry:e})=>{const values=I18N.lang==='uk'?r.translations.uk:[gcvGloss(e),...(['en','ru'].includes(I18N.lang)?r.legacy.map(w=>I18N.t(w[3])):[])];const meaning=[...new Set(values)].filter(s=>s!==e.display_de).join('; ');return `<li data-gcv-print-id="${e.id}"><span class="${e.number==='plural_only_in_this_entry'?'p':genders[e.article]||''}" lang="de">${esc(e.display_de)}</span>${meaning?`<span class="translation gcv-print-gloss" lang="${I18N.lang}"> — ${esc(meaning)}</span>`:''}</li>`;}).join('')}</ul>`;}
 function gcvStatus(id){return gcvState.progress[id]?.status||'new';}
 function gcvPager(page,pages){return `<div class="word-pagination no-print"><button class="button" data-gcv-page="-1" ${page===0?'disabled':''}>${gcvText('Назад')}</button><span role="status">${page+1} / ${pages}</span><button class="button" data-gcv-page="1" ${page>=pages-1?'disabled':''}>${gcvText('Далі')}</button></div>`;}
 function gcvMeanings(record,entry){
@@ -50,18 +54,26 @@ function gcvReference(){
   return `<p class="note">${gcvText('20 шаблонів і 10 демонстраційних визначень. Це спрощені приклади; замкненість словника не перевірена.')}</p>${gcvPager(gcvState.page,pages)}<div class="gcv-reference">${items.slice(gcvState.page*size,(gcvState.page+1)*size).map(p=>`<section><h3 lang="de">${esc(p.de)}</h3>${gcvTranslated(p)}<p lang="de">${esc(p.example)}</p><small>${p.id}</small></section>`).join('')}</div>`;
 }
 function renderGCV(){
-  const t=gcvText,words=gcvWords(),size=state.paper==='A5'?5:10,pages=Math.max(1,Math.ceil(words.length/size));
+  const t=gcvText,words=gcvWords(),size=gcvState.pageSize,pages=Math.max(1,Math.ceil(words.length/size));
   gcvState.page=Math.max(0,Math.min(gcvState.page,pages-1));
-  const page=words.slice(gcvState.page*size,(gcvState.page+1)*size);
+  const page=gcvPage(words),printWords=gcvState.printScope==='filtered'?words:gcvState.view==='cards'?page:words.slice(0,size);
   const core=GCV.visible({limit:gcvState.limit}),known=core.filter(x=>gcvStatus(x.entry.id)==='known').length;
   const categories=[...new Set(GCV_DATA.entries.filter(e=>e.learning_order<=gcvState.limit).map(e=>e.category_uk))];
-  const toolbar=`<div class="gcv-controls no-print"><label>${t('Ядро словника')}<select id="gcv-limit">${gcvLimits.map(n=>`<option value="${n}" ${n===gcvState.limit?'selected':''}>GCV-${n}</option>`).join('')}</select></label><label>${t('Частина мови')}<select id="gcv-pos">${gcvOptions([['all','Усі частини мови'],...Object.entries(gcvPos)],gcvState.pos)}</select></label><label>${t('Тема')}<select id="gcv-category">${gcvOptions([['all','Усі теми'],...categories.map(c=>[c,c])],gcvState.category)}</select></label><label>${t('Стан навчання')}<select id="gcv-status">${gcvOptions([['all','Усі стани'],['new','Не почато'],['learning','Ще вчу'],['known','Вивчено']],gcvState.status)}</select></label></div>`;
+  const control=(label,id,options)=>`<label>${t(label)}<select id="${id}">${options}</select></label>`;
+  const toolbar='<div class="gcv-controls no-print">'+
+    control('Ядро словника','gcv-limit',gcvLimits.map(n=>`<option value="${n}" ${n===gcvState.limit?'selected':''}>GCV-${n}</option>`).join(''))+
+    control('Обсяг перегляду','gcv-range',gcvOptions([['all','Усе ядро'],['new','Лише нові слова']],gcvState.range))+
+    control('Слів на сторінці','gcv-page-size',gcvOptions([10,30,60,100].map(n=>[n,String(n)]),gcvState.pageSize))+
+    control('Частина мови','gcv-pos',gcvOptions([['all','Усі частини мови'],...Object.entries(gcvPos)],gcvState.pos))+
+    control('Тема','gcv-category',gcvOptions([['all','Усі теми'],...categories.map(c=>[c,c])],gcvState.category))+
+    control('Стан навчання','gcv-status',gcvOptions([['all','Усі стани'],['new','Не почато'],['learning','Ще вчу'],['known','Вивчено']],gcvState.status))+
+    control('Друкувати слова','gcv-print-scope',gcvOptions([['page','Поточна сторінка'],['filtered','Усі за фільтрами']],gcvState.printScope))+'</div>';
   const tabs=`<div class="filters no-print" role="group" aria-label="GCV"><button class="chip ${gcvState.view==='cards'?'active':''}" data-gcv-view="cards" aria-pressed="${gcvState.view==='cards'}">${t('Картки')}</button><button class="chip ${gcvState.view==='practice'?'active':''}" data-gcv-view="practice" aria-pressed="${gcvState.view==='practice'}">${t('Практика')}</button><button class="chip ${gcvState.view==='reference'?'active':''}" data-gcv-view="reference" aria-pressed="${gcvState.view==='reference'}">${t('Шаблони й пояснення')}</button></div>`;
   let body;
   if(gcvState.view==='practice')body=`<div class="gcv-mode no-print"><label for="gcv-translation-language">${t('Мова перекладу')}</label><select id="gcv-translation-language">${gcvOptions([['auto','Автоматично'],['uk','Українська'],['en','English'],['ru','Русский']],gcvState.translationLanguage||'auto')}</select><label for="gcv-mode">${t('Режим вправи')}</label><select id="gcv-mode">${gcvOptions([['de-uk','DE → '+gcvTarget().toUpperCase()],['uk-de',gcvTarget().toUpperCase()+' → DE'],['sentence','Відтворення речення'],['explain','Поясни слово']],gcvState.mode)}</select></div>`+gcvExercise(words);
   else if(gcvState.view==='reference')body=gcvReference();
   else body=`<div class="dictionary-tools no-print"><button class="button" id="gcv-select-page">${t('Обрати аркуш')}</button><button class="button" id="gcv-clear-selection">${t('Прибрати вибір GCV')}</button><label class="check"><input type="checkbox" id="gcv-only-selected" ${gcvState.onlySelected?'checked':''}>${t('Лише обрані GCV')}</label><span>${t('Обрані для друку')}: ${gcvState.selected.size}</span></div>${gcvPager(gcvState.page,pages)}<p class="gcv-page-label">GCV-${gcvState.limit} · ${t('Поточний аркуш')} ${gcvState.page+1} / ${pages} · ${words.length}</p>${words.length?`<div class="table-wrap"><table class="gcv-table"><thead><tr><th class="selection-column"></th><th>${t('Слово')}</th><th>${t('Множина / форми')}</th><th class="no-print">${t('Стан навчання')}</th></tr></thead><tbody>${gcvWordRows(page)}</tbody></table></div>`:`<h3>${t('Без збігів')}</h3><p>${t('Зміни фільтри або пошуковий запит.')}</p>`}<p class="note">${t('Дані форм — з наявного словника; відсутні форми не доповнювалися.')}</p>`;
-  return `<div class="gcv-root" data-i18n-skip>${toolbar}${tabs}<div class="gcv-progress no-print" role="status" aria-label="${t('Статистика ядра')}"><span>${t('Вивчено')}: ${known} / ${core.length}</span><progress value="${known}" max="${core.length}"></progress><small>${t('Прогрес зберігається в цьому браузері.')}</small></div><section class="sheet gcv-sheet">${body}</section><details class="reference-details no-print"><summary>GCV-${GCV_DATA.entry_count}</summary><p>${t('Авторська добірка, не частотний рейтинг. GCV не є рівнем CEFR. Число означає обсяг ядра, номер — порядок навчання.')}</p><p>${t('Значення GCV перекладені українською, англійською та російською. Німецькі приклади збережено.')}</p><a href="${gcvDownloadUrl}" download="deutsch-fundament-gcv.json">GCV JSON</a></details></div>`;
+  return `<div class="gcv-root" data-i18n-skip>${toolbar}<p class="gcv-range-note no-print">${t('Діапазон слів')}: ${gcvStart()}–${gcvState.limit}. ${t('Це порядок навчання, не рівень CEFR.')}</p>${tabs}<div class="gcv-progress no-print" role="status" aria-label="${t('Статистика ядра')}"><span>${t('Вивчено')}: ${known} / ${core.length}</span><progress value="${known}" max="${core.length}"></progress><small>${t('Прогрес зберігається в цьому браузері.')}</small></div><section class="sheet gcv-sheet">${body}</section><details class="reference-details no-print"><summary>GCV-${GCV_DATA.entry_count}</summary><p>${t('Авторська добірка, не частотний рейтинг. GCV не є рівнем CEFR. Число означає обсяг ядра, номер — порядок навчання.')}</p><p>${t('Значення GCV перекладені українською, англійською та російською. Німецькі приклади збережено.')}</p><a href="${gcvDownloadUrl}" download="deutsch-fundament-gcv.json">GCV JSON</a></details><p class="note no-print">${t('Для друку: лише слова й переклади без оформлення. Колонтитули браузера вимкни у вікні друку.')}</p><div class="gcv-print">${gcvPrintList(printWords)}</div></div>`;
 }
 function gcvUpdateStatus(id,status){if(!GCV.byExternalId.has(id)||!['new','learning','known'].includes(status))return;gcvState.progress[id]={...gcvState.progress[id],status,updatedAt:new Date().toISOString()};saveGCV();}
 function bindGCV(){
@@ -69,8 +81,8 @@ function bindGCV(){
   document.addEventListener('change',e=>{
     const el=e.target;if(el.dataset.gcvSelect){el.checked?gcvState.selected.add(el.dataset.gcvSelect):gcvState.selected.delete(el.dataset.gcvSelect);saveGCV();render();return;}
     if(el.dataset.gcvStatus){gcvUpdateStatus(el.dataset.gcvStatus,el.value);render();return;}
-    const fields={'gcv-limit':'limit','gcv-pos':'pos','gcv-category':'category','gcv-status':'status','gcv-mode':'mode','gcv-only-selected':'onlySelected','gcv-translation-language':'translationLanguage'};
-    if(fields[el.id]){gcvState[fields[el.id]]=el.id==='gcv-limit'?Number(el.value):el.id==='gcv-only-selected'?el.checked:el.value;if(el.id==='gcv-limit')gcvState.category='all';gcvState.page=0;gcvState.index=0;gcvState.revealed=false;saveGCV();render();}
+    const fields={'gcv-limit':'limit','gcv-pos':'pos','gcv-category':'category','gcv-status':'status','gcv-mode':'mode','gcv-only-selected':'onlySelected','gcv-translation-language':'translationLanguage','gcv-range':'range','gcv-page-size':'pageSize','gcv-print-scope':'printScope'};
+    if(fields[el.id]){gcvState[fields[el.id]]=['gcv-limit','gcv-page-size'].includes(el.id)?Number(el.value):el.id==='gcv-only-selected'?el.checked:el.value;if(el.id==='gcv-limit')gcvState.category='all';if(el.id!=='gcv-print-scope'){gcvState.page=0;gcvState.index=0;gcvState.revealed=false;}saveGCV();render();}
   });
   document.addEventListener('click',e=>{
     const el=e.target.closest('[data-gcv-view],[data-gcv-page],[data-gcv-next],[data-gcv-rate],[data-gcv-train],#gcv-reveal,#gcv-select-page,#gcv-clear-selection');if(!el)return;
@@ -80,7 +92,7 @@ function bindGCV(){
     if(el.dataset.gcvRate)gcvUpdateStatus(el.dataset.id,el.dataset.gcvRate);
     if(el.dataset.gcvTrain){gcvState.view='practice';gcvState.mode='de-uk';gcvState.index=gcvWords().findIndex(x=>x.entry.id===el.dataset.gcvTrain);gcvState.revealed=false;}
     if(el.id==='gcv-reveal')gcvState.revealed=true;
-    if(el.id==='gcv-select-page'){const size=state.paper==='A5'?5:10;gcvWords().slice(gcvState.page*size,(gcvState.page+1)*size).forEach(x=>gcvState.selected.add(x.entry.id));}
+    if(el.id==='gcv-select-page')gcvPage().forEach(x=>gcvState.selected.add(x.entry.id));
     if(el.id==='gcv-clear-selection')gcvState.selected.clear();
     saveGCV();render();
   });

@@ -28,7 +28,7 @@ function annotateGrammar(root){
   root.querySelectorAll(".case-tag").forEach(el=>{const kind=Object.values(GRAMMAR.cases).find(c=>c.toLowerCase()===el.textContent.toLowerCase());if(kind)el.dataset.case=kind;});
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   const nodes=[];let node;
-  while((node=walker.nextNode()))if(!node.parentElement.closest('.translation,.grammar-phrase,button,script,style'))nodes.push(node);
+  while((node=walker.nextNode()))if(!node.parentElement.closest('.translation,.grammar-phrase,.gcv-print,button,script,style'))nodes.push(node);
   const genderNames={m:'чоловічий рід · der',f:'жіночий рід · die',n:'середній рід · das',p:'множина · die'};
   for(const textNode of nodes){
     const text=textNode.textContent;sentencePattern.lastIndex=0;

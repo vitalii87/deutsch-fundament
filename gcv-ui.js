@@ -115,7 +115,7 @@ function bindGCV(){
   document.addEventListener('click',e=>{
     const el=e.target.closest('[data-gcv-view],[data-gcv-page],[data-gcv-next],[data-gcv-rate],[data-gcv-train],#gcv-reveal,#gcv-select-page,#gcv-clear-selection,#gcv-print-preview');if(!el)return;
     if(el.id==='gcv-print-preview')gcvState.printPreview=!gcvState.printPreview;
-    if(el.dataset.gcvView){gcvState.view=el.dataset.gcvView;gcvState.page=0;}
+    if(el.dataset.gcvView){gcvState.view=el.dataset.gcvView;gcvState.page=0;gcvState.printPreview=false;}
     if(el.dataset.gcvPage)gcvState.page+=Number(el.dataset.gcvPage);
     if(el.dataset.gcvNext){gcvState.index+=Number(el.dataset.gcvNext);gcvState.revealed=false;}
     if(el.dataset.gcvRate)gcvUpdateStatus(el.dataset.id,el.dataset.gcvRate);

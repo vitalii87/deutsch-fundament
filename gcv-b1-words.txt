@@ -1,0 +1,510 @@
+# work
+Beruf|der|професія|profession; occupation|профессия
+Arbeitsplatz|der|робоче місце|workplace; job|рабочее место
+Arbeitgeber|der|роботодавець|employer|работодатель
+Arbeitnehmer|der|найманий працівник|employee|наёмный работник
+Kollege|der|колега|colleague|коллега
+Chefin|die|керівниця|female manager; boss|руководительница
+Unternehmen|das|підприємство|company; enterprise|предприятие
+Firma|die|фірма|firm; company|фирма
+Betrieb|der|підприємство; виробництво|business; plant|предприятие; производство
+Abteilung|die|відділ|department|отдел
+Stelle|die|посада; вакансія|position; vacancy|должность; вакансия
+Bewerbung|die|заява на роботу|job application|заявление о приёме на работу
+Lebenslauf|der|резюме; життєпис|CV; résumé|резюме; биография
+Vorstellungsgespräch|das|співбесіда|job interview|собеседование
+Ausbildung|die|професійне навчання|vocational training|профессиональное обучение
+Praktikum|das|практика; стажування|internship; work placement|практика; стажировка
+Arbeitsvertrag|der|трудовий договір|employment contract|трудовой договор
+Gehalt|das|заробітна плата|salary|заработная плата
+Lohn|der|оплата праці|wages|оплата труда
+Arbeitszeit|die|робочий час|working hours|рабочее время
+Schicht|die|робоча зміна|work shift|рабочая смена
+Überstunde|die|понаднормова година роботи|hour of overtime|сверхурочный час
+Teilzeit|die|неповна зайнятість|part-time work|неполная занятость
+Vollzeit|die|повна зайнятість|full-time work|полная занятость
+Kündigung|die|звільнення; розірвання договору|dismissal; notice of termination|увольнение; расторжение договора
+Besprechung|die|робоча нарада|meeting; discussion|рабочее совещание
+Bescheid|der|офіційна відповідь; повідомлення|official decision; notification|официальный ответ; уведомление
+Auftrag|der|замовлення; доручення|order; assignment|заказ; поручение
+Verantwortung|die|відповідальність|responsibility|ответственность
+Erfolg|der|успіх|success|успех
+sich bewerben|v|подавати заяву на роботу|to apply for a job|подавать заявление на работу|sich um eine Stelle bewerben
+einstellen|v|наймати на роботу|to hire|нанимать на работу
+kündigen|v|звільнятися; розривати договір|to resign; to terminate a contract|увольняться; расторгать договор
+verdienen|v|заробляти; заслуговувати|to earn; to deserve|зарабатывать; заслуживать
+vereinbaren|v|домовлятися; узгоджувати|to arrange; to agree on|договариваться; согласовывать|einen Termin vereinbaren
+erledigen|v|виконувати справу|to complete; to deal with|выполнять дело
+organisieren|v|організовувати|to organise|организовывать
+übernehmen|v|брати на себе|to take over; to assume|брать на себя|Verantwortung übernehmen
+leiten|v|керувати|to lead; to manage|руководить
+zusammenarbeiten|v|співпрацювати|to work together|сотрудничать
+leisten|v|виконувати; забезпечувати|to perform; to provide|выполнять; обеспечивать|gute Arbeit leisten
+beschäftigen|v|працевлаштовувати; займати|to employ; to occupy|трудоустраивать; занимать
+selbstständig|adj|самостійний; самозайнятий|independent; self-employed|самостоятельный; самозанятый
+beruflich|adj|професійний; службовий|professional; work-related|профессиональный; служебный
+arbeitslos|adj|безробітний|unemployed|безработный
+zuständig|adj|відповідальний за певну справу|responsible; in charge|ответственный за определённое дело
+zuverlässig|adj|надійний|reliable|надёжный
+pünktlich|adj|пунктуальний; вчасний|punctual; on time|пунктуальный; своевременный
+erfolgreich|adj|успішний|successful|успешный
+berufstätig|adj|той, хто працює за професією|employed; working|работающий по профессии
+# education
+Bildung|die|освіта|education|образование
+Unterricht|der|навчальне заняття; викладання|lessons; teaching|учебное занятие; преподавание
+Schulabschluss|der|закінчення школи; шкільна кваліфікація|school-leaving qualification|окончание школы; школьная квалификация
+Zeugnis|das|свідоцтво; табель|certificate; school report|свидетельство; табель
+Prüfung|die|іспит; перевірка|exam; examination|экзамен; проверка
+Abschluss|der|завершення; отримана кваліфікація|completion; qualification|завершение; полученная квалификация
+Note|die|оцінка за навчання|grade; mark|учебная оценка
+Fach|das|навчальний предмет; фах|subject; specialist field|учебный предмет; специальность
+Kenntnis|die|знання; обізнаність|knowledge; awareness|знание; осведомлённость
+Fähigkeit|die|здатність; уміння|ability; skill|способность; умение
+Fortschritt|der|поступ; прогрес|progress|прогресс
+Übung|die|вправа; тренування|exercise; practice|упражнение; тренировка
+Hausaufgabe|die|домашнє завдання|homework assignment|домашнее задание
+Vortrag|der|доповідь|talk; presentation|доклад
+Referat|das|навчальна доповідь|class presentation|учебный доклад
+Studium|das|навчання у виші|university studies|обучение в вузе
+Studiengang|der|освітня програма у виші|degree programme|образовательная программа в вузе
+Universität|die|університет|university|университет
+Hochschule|die|заклад вищої освіти|higher education institution|высшее учебное заведение
+Stipendium|das|стипендія|scholarship; grant|стипендия
+Semester|das|семестр|semester|семестр
+Vorlesung|die|лекція у виші|university lecture|лекция в вузе
+Seminar|das|семінар|seminar|семинар
+Teilnehmer|der|учасник|participant|участник
+Kursleiter|der|керівник курсу; викладач|course instructor|руководитель курса; преподаватель
+Anmeldung|die|реєстрація; запис|registration; enrolment|регистрация; запись
+Frist|die|кінцевий термін|deadline; time limit|крайний срок
+Unterlage|die|документ; матеріал|document; supporting material|документ; материал
+Zusammenfassung|die|стислий виклад|summary|краткое изложение
+Wörterbuch|das|словник|dictionary|словарь
+bestehen|v|складати іспит успішно; існувати|to pass an exam; to exist|успешно сдавать экзамен; существовать|eine Prüfung bestehen
+durchfallen|v|провалювати іспит|to fail an exam|проваливать экзамен
+teilnehmen|v|брати участь|to participate|участвовать|an einem Kurs teilnehmen
+sich anmelden|v|реєструватися; записуватися|to register; to enrol|регистрироваться; записываться
+sich vorbereiten|v|готуватися|to prepare oneself|готовиться|sich auf eine Prüfung vorbereiten
+üben|v|тренуватися; вправлятися|to practise|упражняться; тренироваться
+sich konzentrieren|v|зосереджуватися|to concentrate|сосредоточиваться|sich auf eine Aufgabe konzentrieren
+übersetzen|v|перекладати|to translate|переводить
+nachschlagen|v|шукати у довіднику|to look up|искать в справочнике
+markieren|v|позначати; виділяти|to mark; to highlight|отмечать; выделять
+unterrichten|v|викладати|to teach|преподавать
+studieren|v|навчатися у виші|to study at university|учиться в вузе
+auswendig|adv|напам’ять|by heart|наизусть|etwas auswendig lernen
+mündlich|adj|усний|oral; spoken|устный
+schriftlich|adj|письмовий|written|письменный
+verständlich|adj|зрозумілий|understandable|понятный
+fließend|adj|вільний; плавний про мовлення|fluent|свободный; беглый о речи
+gründlich|adj|ґрунтовний; ретельний|thorough|основательный; тщательный
+regelmäßig|adj|регулярний|regular|регулярный
+freiwillig|adj|добровільний|voluntary|добровольный
+# housing
+Miete|die|орендна плата|rent|арендная плата
+Mietvertrag|der|договір оренди|rental agreement|договор аренды
+Vermieter|der|орендодавець|landlord|арендодатель
+Mieter|der|орендар|tenant|арендатор
+Nebenkosten|pl|додаткові витрати за житло|utility and service charges|дополнительные расходы за жильё
+Kaution|die|застава за оренду|rental deposit|залог за аренду
+Heizung|die|опалення|heating|отопление
+Strom|der|електроенергія; струм|electricity; current|электроэнергия; ток
+Haushalt|der|домашнє господарство|household|домашнее хозяйство
+Nachbar|der|сусід|neighbour|сосед
+Nachbarschaft|die|сусідство|neighbourhood|соседство
+Umzug|der|переїзд|move; relocation|переезд
+Einzug|der|заселення|moving in|заселение
+Auszug|der|виїзд із житла|moving out|выезд из жилья
+Einrichtung|die|облаштування; установа|furnishings; institution|обстановка; учреждение
+Möbel|pl|меблі|furniture|мебель
+Reparatur|die|ремонт|repair|ремонт
+Schaden|der|пошкодження; збиток|damage; loss|повреждение; ущерб
+Versicherung|die|страхування|insurance|страхование
+Behörde|die|орган влади; відомство|public authority|орган власти; ведомство
+Amt|das|відомство; посада|public office; official position|ведомство; должность
+Antrag|der|заява; клопотання|application; request|заявление; ходатайство|einen Antrag stellen
+Formular|das|бланк; формуляр|form|бланк; формуляр
+Unterschrift|die|підпис|signature|подпись
+Ausweis|der|посвідчення особи|identity document|удостоверение личности
+Aufenthalt|der|перебування|stay; residence|пребывание
+Genehmigung|die|дозвіл; погодження|permit; approval|разрешение; согласование
+Bescheinigung|die|довідка; підтвердження|certificate; written confirmation|справка; подтверждение
+Termin|der|узгоджений час; прийом|appointment|назначенное время; приём
+Wartezeit|die|час очікування|waiting time|время ожидания
+mieten|v|орендувати|to rent|арендовать
+vermieten|v|здавати в оренду|to let; to rent out|сдавать в аренду
+umziehen|v|переїжджати|to move home|переезжать
+einziehen|v|заселятися|to move in|заселяться
+ausziehen|v|виїжджати; знімати одяг|to move out; to take off clothing|выезжать; снимать одежду
+renovieren|v|ремонтувати; оновлювати житло|to renovate|ремонтировать; обновлять жильё
+beantragen|v|подавати офіційну заяву|to apply for officially|подавать официальное заявление
+ausfüllen|v|заповнювати бланк|to fill in a form|заполнять бланк
+unterschreiben|v|підписувати|to sign|подписывать
+einreichen|v|подавати документи|to submit documents|подавать документы
+verlängern|v|продовжувати строк|to extend; to renew|продлевать срок
+bestätigen|v|підтверджувати|to confirm|подтверждать
+ablehnen|v|відхиляти; відмовляти|to reject; to refuse|отклонять; отказывать
+gültig|adj|чинний; дійсний|valid|действительный
+ungültig|adj|недійсний|invalid|недействительный
+amtlich|adj|офіційний; виданий установою|official; certified|официальный; выданный учреждением
+gesetzlich|adj|передбачений законом|statutory; legal|предусмотренный законом
+vorläufig|adj|попередній; тимчасовий|provisional; temporary|предварительный; временный
+vollständig|adj|повний; укомплектований|complete|полный; укомплектованный
+fristgerecht|adj|поданий або виконаний вчасно|within the deadline|поданный или выполненный в срок
+# health
+Behandlung|die|лікування; поводження|treatment|лечение; обращение
+Untersuchung|die|обстеження; дослідження|examination; investigation|обследование; исследование
+Beschwerde|die|скарга; симптом нездужання|complaint; symptom|жалоба; симптом недомогания
+Symptom|das|симптом|symptom|симптом
+Krankheit|die|хвороба|illness; disease|болезнь
+Verletzung|die|травма; порушення|injury; violation|травма; нарушение
+Unfall|der|нещасний випадок; аварія|accident|несчастный случай; авария
+Notfall|der|невідкладний випадок|emergency|неотложный случай
+Rettungsdienst|der|служба екстреної допомоги|emergency medical service|служба экстренной помощи
+Krankenhaus|das|лікарня|hospital|больница
+Praxis|die|лікарський кабінет; практика|medical practice; practical experience|врачебный кабинет; практика
+Facharzt|der|лікар-спеціаліст|medical specialist|врач-специалист
+Patient|der|пацієнт|patient|пациент
+Rezept|das|рецепт ліків; кулінарний рецепт|prescription; recipe|рецепт лекарства; кулинарный рецепт
+Medikament|das|лікарський засіб|medicine; medication|лекарственный препарат
+Tablette|die|таблетка|tablet; pill|таблетка
+Nebenwirkung|die|побічна дія|side effect|побочное действие
+Dosis|die|доза|dose|доза
+Allergie|die|алергія|allergy|аллергия
+Impfung|die|щеплення|vaccination|прививка
+Erkältung|die|застуда|cold; common cold|простуда
+Fieber|das|підвищена температура; гарячка|fever|повышенная температура; лихорадка
+Husten|der|кашель|cough|кашель
+Schnupfen|der|нежить|runny nose; cold|насморк
+Blut|das|кров|blood|кровь
+Blutdruck|der|артеріальний тиск|blood pressure|артериальное давление
+Ernährung|die|харчування|nutrition; diet|питание
+Gewicht|das|вага|weight|вес
+Gewohnheit|die|звичка|habit|привычка
+Erholung|die|відпочинок; відновлення|rest; recovery|отдых; восстановление
+untersuchen|v|обстежувати; досліджувати|to examine; to investigate|обследовать; исследовать
+verschreiben|v|призначати ліки|to prescribe|назначать лекарство
+einnehmen|v|приймати ліки; займати місце|to take medicine; to occupy|принимать лекарство; занимать место
+leiden|v|страждати; хворіти|to suffer|страдать; болеть|an einer Krankheit leiden
+heilen|v|лікувати; загоюватися|to heal; to cure|лечить; заживать
+sich erholen|v|відпочивати; відновлювати сили|to rest; to recover|отдыхать; восстанавливать силы
+sich verletzen|v|травмуватися|to injure oneself|получать травму
+vermeiden|v|уникати|to avoid|избегать
+empfehlen|v|радити; рекомендувати|to recommend|советовать; рекомендовать
+beraten|v|консультувати; радити|to advise; to counsel|консультировать; советовать
+atmen|v|дихати|to breathe|дышать
+bluten|v|кровоточити|to bleed|кровоточить
+schwitzen|v|пітніти|to sweat|потеть
+ohnmächtig|adj|непритомний; безсилий|unconscious; powerless|без сознания; бессильный
+ansteckend|adj|заразний|contagious|заразный
+erschöpft|adj|виснажений|exhausted|истощённый
+übergewichtig|adj|із надмірною вагою|overweight|с избыточным весом
+schmerzhaft|adj|болісний|painful|болезненный
+vorbeugend|adj|профілактичний; запобіжний|preventive|профилактический; предупредительный
+rechtzeitig|adj|своєчасний|in good time; timely|своевременный
+# communication
+Nachricht|die|повідомлення; звістка|message; news item|сообщение; известие
+Mitteilung|die|повідомлення; сповіщення|notification; communication|сообщение; уведомление
+Gespräch|das|розмова|conversation|разговор
+Diskussion|die|обговорення; дискусія|discussion|обсуждение; дискуссия
+Vorschlag|der|пропозиція|suggestion; proposal|предложение
+Bitte|die|прохання|request|просьба
+Einladung|die|запрошення|invitation|приглашение
+Absage|die|відмова; скасування|refusal; cancellation|отказ; отмена
+Zusage|die|згода; підтвердження участі|acceptance; confirmation|согласие; подтверждение участия
+Entschuldigung|die|вибачення|apology|извинение
+Missverständnis|das|непорозуміння|misunderstanding|недоразумение
+Streit|der|сварка; суперечка|argument; quarrel|ссора; спор
+Konflikt|der|конфлікт|conflict|конфликт
+Kompromiss|der|компроміс|compromise|компромисс|einen Kompromiss finden
+Vertrauen|das|довіра|trust|доверие
+Geduld|die|терпіння|patience|терпение
+Rücksicht|die|увага до потреб інших|consideration for others|внимание к потребностям других|Rücksicht auf andere nehmen
+Respekt|der|повага|respect|уважение
+Kontakt|der|контакт; зв’язок|contact|контакт; связь
+Bekanntschaft|die|знайомство|acquaintance|знакомство
+Freundschaft|die|дружба|friendship|дружба
+Partnerschaft|die|партнерські стосунки|partnership|партнёрские отношения
+Ehe|die|шлюб|marriage|брак
+Scheidung|die|розлучення|divorce|развод
+Verwandte|der|родич|male relative|родственник
+Publikum|das|публіка; аудиторія|audience|публика; аудитория
+Zuhörer|der|слухач|listener|слушатель
+Anrede|die|звертання|form of address; salutation|обращение
+Gruß|der|вітання|greeting|приветствие
+Rückmeldung|die|відгук; відповідь|feedback; response|отзыв; ответ
+mitteilen|v|повідомляти|to inform; to communicate|сообщать
+besprechen|v|обговорювати|to discuss|обсуждать
+vorschlagen|v|пропонувати|to suggest|предлагать
+zustimmen|v|погоджуватися|to agree|соглашаться
+widersprechen|v|заперечувати; суперечити|to disagree; to contradict|возражать; противоречить
+überzeugen|v|переконувати|to convince|убеждать
+sich entschuldigen|v|просити вибачення|to apologise|просить прощения
+sich bedanken|v|дякувати|to express thanks|благодарить
+versprechen|v|обіцяти|to promise|обещать
+vertrauen|v|довіряти|to trust|доверять
+zuhören|v|уважно слухати|to listen attentively|внимательно слушать
+unterbrechen|v|переривати|to interrupt|прерывать
+begegnen|v|зустрічати; натрапляти|to encounter; to meet|встречать; сталкиваться
+rücksichtsvoll|adj|уважний до інших|considerate|внимательный к другим
+höflich|adj|ввічливий|polite|вежливый
+unhöflich|adj|неввічливий|impolite|невежливый
+ehrlich|adj|чесний; щирий|honest; sincere|честный; искренний
+vertraut|adj|добре знайомий; близький|familiar; trusted|хорошо знакомый; близкий
+persönlich|adj|особистий|personal|личный
+gegenseitig|adj|взаємний|mutual|взаимный
+# mobility
+Fahrzeug|das|транспортний засіб|vehicle|транспортное средство
+Verkehr|der|дорожній рух; сполучення|traffic; transport|дорожное движение; сообщение
+Verbindung|die|сполучення; зв’язок|connection|сообщение; связь
+Fahrplan|der|розклад руху|timetable|расписание движения
+Fahrkarte|die|проїзний квиток|travel ticket|проездной билет
+Führerschein|der|посвідчення водія|driving licence|водительское удостоверение
+Haltestelle|die|зупинка транспорту|stop; bus stop|остановка транспорта
+Bahnsteig|der|залізнична платформа|platform|железнодорожная платформа
+Gleis|das|залізнична колія|railway track|железнодорожный путь
+Abfahrt|die|відправлення; від’їзд|departure|отправление; отъезд
+Ankunft|die|прибуття|arrival|прибытие
+Verspätung|die|запізнення; затримка|delay|опоздание; задержка
+Umleitung|die|об’їзд|diversion; detour|объезд
+Stau|der|затор на дорозі|traffic jam|дорожная пробка
+Baustelle|die|будівельний майданчик; дорожні роботи|construction site; roadworks|стройплощадка; дорожные работы
+Geschwindigkeit|die|швидкість|speed|скорость
+Entfernung|die|відстань|distance|расстояние
+Strecke|die|маршрут; відрізок шляху|route; stretch of road|маршрут; участок пути
+Wegbeschreibung|die|опис маршруту|directions; route description|описание маршрута
+Kreuzung|die|перехрестя|junction; crossroads|перекрёсток
+Vorfahrt|die|перевага в дорожньому русі|right of way|преимущество в дорожном движении
+Fußgänger|der|пішохід|pedestrian|пешеход
+Unterkunft|die|місце проживання; помешкання|accommodation|место проживания; жильё
+Reservierung|die|бронювання|reservation|бронирование
+Gepäck|das|багаж|luggage|багаж
+Zoll|der|митниця; мито|customs; customs duty|таможня; пошлина
+Reisepass|der|закордонний паспорт|passport|заграничный паспорт
+Sehenswürdigkeit|die|визначна пам’ятка|sight; tourist attraction|достопримечательность
+Ausflug|der|коротка поїздка; екскурсія|excursion; day trip|короткая поездка; экскурсия
+Erlebnis|das|пережита подія; враження|experience; memorable event|пережитое событие; впечатление
+abfahren|v|вирушати; від’їжджати|to depart|отправляться; отъезжать
+ankommen|v|прибувати|to arrive|прибывать
+umsteigen|v|пересідати на інший транспорт|to change trains or buses|пересаживаться на другой транспорт
+einsteigen|v|сідати в транспорт|to get on; to board|садиться в транспорт
+aussteigen|v|виходити з транспорту|to get off|выходить из транспорта
+verpassen|v|пропускати; не встигати|to miss|пропускать; не успевать
+buchen|v|бронювати|to book|бронировать
+reservieren|v|резервувати|to reserve|резервировать
+übernachten|v|ночувати|to stay overnight|ночевать
+unternehmen|v|робити; здійснювати захід|to undertake; to do an activity|предпринимать; организовывать занятие|einen Ausflug unternehmen
+besichtigen|v|оглядати пам’ятку|to visit; to view a sight|осматривать достопримечательность
+überqueren|v|перетинати|to cross|пересекать
+abbiegen|v|повертати на дорозі|to turn|поворачивать на дороге
+bremsen|v|гальмувати|to brake|тормозить
+anschnallen|v|пристібати ременем|to fasten a seat belt|пристёгивать ремнём
+unterwegs|adv|у дорозі|on the way|в пути
+direkt|adj|прямий; безпосередній|direct|прямой; непосредственный
+barrierefrei|adj|безбар’єрний; доступний людям з інвалідністю|accessible; barrier-free|безбарьерный; доступный людям с инвалидностью
+erreichbar|adj|досяжний; доступний для зв’язку|reachable; accessible|достижимый; доступный для связи
+sehenswert|adj|вартий огляду|worth seeing|достойный осмотра
+# society
+Umwelt|die|довкілля|environment|окружающая среда
+Natur|die|природа|nature|природа
+Klima|das|клімат|climate|климат
+Umweltschutz|der|захист довкілля|environmental protection|охрана окружающей среды
+Verschmutzung|die|забруднення|pollution|загрязнение
+Abfall|der|відходи|waste|отходы
+Müll|der|сміття|rubbish; garbage|мусор
+Verpackung|die|упаковка|packaging|упаковка
+Rohstoff|der|сировина|raw material|сырьё
+Verbrauch|der|споживання; витрата|consumption|потребление; расход
+Gesellschaft|die|суспільство|society|общество
+Gemeinschaft|die|спільнота|community|сообщество
+Bevölkerung|die|населення|population|население
+Bürger|der|громадянин|citizen|гражданин
+Regierung|die|уряд|government|правительство
+Politik|die|політика|politics; policy|политика
+Wahl|die|вибори; вибір|election; choice|выборы; выбор
+Gesetz|das|закон|law|закон
+Verein|der|товариство; об’єднання|association; club|общество; объединение
+Mitglied|das|член організації|member|член организации
+Ehrenamt|das|волонтерська діяльність; почесна посада|voluntary work; honorary office|волонтёрская деятельность; почётная должность
+Demonstration|die|демонстрація; протестна хода|demonstration; protest|демонстрация; протестное шествие
+Integration|die|інтеграція|integration|интеграция
+Herkunft|die|походження|origin; background|происхождение
+Kultur|die|культура|culture|культура
+Tradition|die|традиція|tradition|традиция
+Gerechtigkeit|die|справедливість|justice; fairness|справедливость
+Gleichberechtigung|die|рівноправність|equal rights|равноправие
+Frieden|der|мир; відсутність війни|peace|мир; отсутствие войны
+Solidarität|die|солідарність|solidarity|солидарность
+recyceln|v|переробляти вторинну сировину|to recycle|перерабатывать вторсырьё
+entsorgen|v|утилізувати; видаляти відходи|to dispose of waste|утилизировать; удалять отходы
+verschwenden|v|марнувати|to waste|тратить впустую
+sparen|v|заощаджувати|to save; to economise|экономить; сберегать
+verbrauchen|v|споживати; витрачати|to consume; to use up|потреблять; расходовать
+beitragen|v|сприяти; робити внесок|to contribute|способствовать; вносить вклад|zu einer Lösung beitragen
+verschmutzen|v|забруднювати|to pollute|загрязнять
+verändern|v|змінювати|to change; to alter|изменять
+engagieren|v|залучати; наймати|to engage; to hire|привлекать; нанимать
+unterstützen|v|підтримувати|to support|поддерживать
+spenden|v|жертвувати; робити пожертву|to donate|жертвовать; делать пожертвование
+demonstrieren|v|демонструвати; брати участь у протесті|to demonstrate; to protest|демонстрировать; участвовать в протесте
+abstimmen|v|голосувати; узгоджувати|to vote; to coordinate|голосовать; согласовывать
+umweltfreundlich|adj|екологічний; дружній до довкілля|environmentally friendly|экологичный
+nachhaltig|adj|сталий; довготривалий|sustainable; lasting|устойчивый; долговременный
+erneuerbar|adj|відновлюваний|renewable|возобновляемый
+verantwortlich|adj|відповідальний|responsible|ответственный
+gerecht|adj|справедливий|fair; just|справедливый
+sozial|adj|соціальний; суспільний|social|социальный; общественный
+gemeinnützig|adj|суспільно корисний; неприбутковий|charitable; non-profit|общественно полезный; некоммерческий
+# money
+Einkommen|das|дохід|income|доход
+Ausgabe|die|витрата; видання|expense; edition|расход; издание
+Budget|das|бюджет|budget|бюджет
+Schuld|die|борг; провина|debt; guilt|долг; вина
+Kredit|der|кредит|loan; credit|кредит
+Zins|der|відсоток за кредитом або вкладом|interest|процент по кредиту или вкладу
+Konto|das|банківський рахунок|bank account|банковский счёт
+Überweisung|die|банківський переказ; направлення до лікаря|bank transfer; medical referral|банковский перевод; направление к врачу
+Betrag|der|сума грошей|amount of money|сумма денег
+Rechnung|die|рахунок до сплати; обчислення|bill; calculation|счёт к оплате; вычисление
+Quittung|die|квитанція|receipt|квитанция
+Beleg|der|підтвердний документ; доказ|receipt; supporting evidence|подтверждающий документ; доказательство
+Gebühr|die|збір; плата за послугу|fee|сбор; плата за услугу
+Steuer|die|податок|tax|налог
+Rabatt|der|знижка|discount|скидка
+Angebot|das|пропозиція; вигідна ціна|offer; special deal|предложение; выгодная цена
+Nachfrage|die|попит; уточнювальне запитання|demand; enquiry|спрос; уточняющий вопрос
+Bestellung|die|замовлення|order|заказ
+Lieferung|die|доставка; постачання|delivery|доставка; поставка
+Versand|der|відправлення товару|shipping; dispatch|отправка товара
+Umtausch|der|обмін товару|exchange of goods|обмен товара
+Rückgabe|die|повернення товару|return of goods|возврат товара
+Garantie|die|гарантія|guarantee; warranty|гарантия
+Qualität|die|якість|quality|качество
+Kunde|der|клієнт; покупець|customer; client|клиент; покупатель
+Verkäufer|der|продавець|salesperson|продавец
+Verbraucher|der|споживач|consumer|потребитель
+Werbung|die|реклама|advertising|реклама
+Vertrag|der|договір|contract|договор
+Bedingung|die|умова|condition|условие
+überweisen|v|переказувати гроші; направляти до лікаря|to transfer money; to refer|переводить деньги; направлять к врачу
+abheben|v|знімати гроші; злітати|to withdraw money; to take off|снимать деньги; взлетать
+einzahlen|v|вносити гроші на рахунок|to pay money into an account|вносить деньги на счёт
+ausgeben|v|витрачати; видавати|to spend; to issue|тратить; выдавать
+leihen|v|позичати|to lend; to borrow|одалживать
+zurückzahlen|v|повертати гроші|to repay|возвращать деньги
+bestellen|v|замовляти|to order|заказывать
+liefern|v|доставляти; постачати|to deliver; to supply|доставлять; поставлять
+umtauschen|v|обмінювати товар|to exchange goods|обменивать товар
+zurückgeben|v|повертати|to give back; to return|возвращать
+reklamieren|v|заявляти претензію щодо товару|to complain about faulty goods|заявлять претензию о товаре
+erstatten|v|відшкодовувати|to reimburse; to refund|возмещать|Kosten erstatten
+werben|v|рекламувати; залучати|to advertise; to recruit|рекламировать; привлекать
+preiswert|adj|недорогий; вартий своєї ціни|reasonably priced; good value|недорогой; стоящий своей цены
+kostenlos|adj|безкоштовний|free of charge|бесплатный
+kostenpflichtig|adj|платний|subject to a charge|платный
+bezahlbar|adj|доступний за ціною|affordable|доступный по цене
+gebraucht|adj|вживаний|second-hand; used|подержанный
+verfügbar|adj|наявний; доступний|available|имеющийся; доступный
+zufrieden|adj|задоволений|satisfied|довольный
+# reasoning
+Argument|das|аргумент|argument; reason|аргумент
+Begründung|die|обґрунтування|justification; reasoning|обоснование
+Behauptung|die|твердження|claim; assertion|утверждение
+Beispiel|das|приклад|example|пример
+Vergleich|der|порівняння|comparison|сравнение
+Vorteil|der|перевага|advantage|преимущество
+Nachteil|der|недолік|disadvantage|недостаток
+Standpunkt|der|позиція; погляд|point of view; position|позиция; точка зрения
+Ansicht|die|погляд; думка|view; opinion|взгляд; мнение
+Überzeugung|die|переконання|conviction; belief|убеждение
+Zweifel|der|сумнів|doubt|сомнение
+Vermutung|die|припущення|assumption; conjecture|предположение
+Voraussetzung|die|передумова|prerequisite|предпосылка
+Zusammenhang|der|взаємозв’язок|connection; context|взаимосвязь
+Einfluss|der|вплив|influence|влияние
+Auswirkung|die|наслідок; вплив|effect; consequence|последствие; влияние
+Entwicklung|die|розвиток|development|развитие
+Verbesserung|die|поліпшення|improvement|улучшение
+Nachweis|der|підтвердження; доказ|proof; evidence|подтверждение; доказательство
+Beweis|der|доказ|proof|доказательство
+Ausnahme|die|виняток|exception|исключение
+Alternative|die|альтернатива|alternative|альтернатива
+Auswahl|die|вибір; добірка|selection; choice|выбор; подборка
+Absicht|die|намір|intention|намерение
+Erwartung|die|очікування|expectation|ожидание
+Vereinbarung|die|домовленість|agreement|договорённость
+Schlussfolgerung|die|висновок|conclusion; inference|вывод
+Beurteilung|die|оцінювання; судження|assessment; judgement|оценка; суждение
+Bewertung|die|оцінка; визначення цінності|evaluation; rating|оценка; определение ценности
+Überblick|der|загальний огляд|overview|общий обзор
+begründen|v|обґрунтовувати|to justify; to give reasons|обосновывать
+behaupten|v|стверджувати|to claim; to assert|утверждать
+beurteilen|v|оцінювати; судити|to assess; to judge|оценивать; судить
+bewerten|v|оцінювати|to evaluate; to rate|оценивать
+berücksichtigen|v|брати до уваги|to take into account|принимать во внимание
+vermuten|v|припускати|to assume; to suspect|предполагать
+bezweifeln|v|сумніватися в чомусь|to doubt|сомневаться в чём-либо
+nachweisen|v|доводити; підтверджувати|to prove; to demonstrate|доказывать; подтверждать
+beweisen|v|доводити|to prove|доказывать
+folgern|v|робити висновок|to conclude; to infer|делать вывод
+zusammenfassen|v|стисло викладати|to summarise|кратко излагать
+feststellen|v|встановлювати факт; констатувати|to establish; to determine|устанавливать факт; констатировать
+unterscheiden|v|розрізняти|to distinguish|различать
+wahrscheinlich|adj|імовірний|probable; likely|вероятный
+deutlich|adj|чіткий; виразний|clear; distinct|чёткий; отчётливый
+wesentlich|adj|суттєвий; основний|essential; substantial|существенный; основной
+überzeugend|adj|переконливий|convincing|убедительный
+eindeutig|adj|однозначний|unambiguous; clear|однозначный
+grundsätzlich|adj|принциповий; основоположний|fundamental; in principle|принципиальный; основополагающий
+allerdings|adv|однак; утім|however; admittedly|однако; впрочем
+# everyday
+Herausforderung|die|складне завдання; виклик|challenge|сложная задача; вызов
+Gelegenheit|die|нагода; можливість|opportunity; occasion|случай; возможность
+Anlass|der|привід; нагода|occasion; reason|повод; случай
+Veranstaltung|die|захід; подія|event|мероприятие; событие
+Teilnahme|die|участь|participation|участие
+Planung|die|планування|planning|планирование
+Vorbereitung|die|підготовка|preparation|подготовка
+Durchführung|die|проведення; виконання|implementation; carrying out|проведение; выполнение
+Verhalten|das|поведінка|behaviour|поведение
+Charakter|der|характер|character|характер
+Eigenschaft|die|властивість; риса|property; characteristic|свойство; черта
+Stimmung|die|настрій; атмосфера|mood; atmosphere|настроение; атмосфера
+Enttäuschung|die|розчарування|disappointment|разочарование
+Hoffnung|die|надія|hope|надежда
+Sorge|die|турбота; хвилювання|worry; concern|забота; беспокойство
+Angst|die|страх|fear|страх
+Mut|der|сміливість|courage|смелость
+Stolz|der|гордість|pride|гордость
+Neugier|die|цікавість; допитливість|curiosity|любопытство
+Interesse|das|інтерес|interest|интерес
+Erinnerung|die|спогад; нагадування|memory; reminder|воспоминание; напоминание
+Vergnügen|das|задоволення; розвага|pleasure; amusement|удовольствие; развлечение
+Verabredung|die|домовленість про зустріч|arranged meeting; date|договорённость о встрече
+Einverständnis|das|згода|consent; agreement|согласие
+Erlaubnis|die|дозвіл|permission|разрешение
+Verbot|das|заборона|prohibition; ban|запрет
+Ausdauer|die|витривалість; наполегливість|stamina; perseverance|выносливость; настойчивость
+Verpflichtung|die|зобов’язання|obligation; commitment|обязательство
+Verständnis|das|розуміння|understanding|понимание
+Rücksichtnahme|die|уважність до потреб інших|consideration for others|внимание к потребностям других
+sich verabreden|v|домовлятися про зустріч|to arrange to meet|договариваться о встрече
+sich verhalten|v|поводитися|to behave|вести себя
+sich gewöhnen|v|звикати|to get used to|привыкать|sich an eine neue Situation gewöhnen
+sich bemühen|v|докладати зусиль|to make an effort|прилагать усилия
+sich trauen|v|наважуватися|to dare|осмеливаться
+sich interessieren|v|цікавитися|to be interested|интересоваться
+sich wundern|v|дивуватися|to be surprised|удивляться
+sich ärgern|v|сердитися; дратуватися|to be annoyed|сердиться; раздражаться
+sich freuen|v|радіти|to be pleased; to look forward to|радоваться
+sich sorgen|v|турбуватися; хвилюватися|to worry|заботиться; беспокоиться
+bewältigen|v|долати; справлятися|to cope with; to overcome|преодолевать; справляться
+gelingen|v|вдаватися|to succeed; to turn out well|удаваться
+misslingen|v|не вдаватися|to fail; to go wrong|не удаваться
+verantwortungsbewusst|adj|свідомий своєї відповідальності|responsible; conscientious|осознающий свою ответственность
+geduldig|adj|терплячий|patient|терпеливый
+neugierig|adj|допитливий|curious|любопытный
+enttäuscht|adj|розчарований|disappointed|разочарованный
+stolz|adj|гордий|proud|гордый
+selbstbewusst|adj|впевнений у собі|self-confident|уверенный в себе
+zuversichtlich|adj|сповнений надії; упевнений у доброму результаті|confident; optimistic|полный надежды; уверенный в хорошем исходе

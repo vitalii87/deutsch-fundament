@@ -21,7 +21,7 @@ window.GCV = (() => {
         if(JSON.stringify(old)!==JSON.stringify(entry))throw Error('Conflicting external ID: '+entry.id);
         continue;
       }
-      const k=key(entry.lemma,entry.pos), candidates=byKey.get(k)||[];
+      const k=key(entry.lemma,entry.pos), candidates=[...new Set([...(byKey.get(k)||[]),...(entry.legacy_aliases||[]).flatMap(alias=>byKey.get(key(alias,entry.pos))||[])])];
       const compatible=candidates.filter(r=>entry.pos!=='noun'||r.article===entry.article);
       let record;
       if(compatible.length===1){record=compatible[0];report.merged.push({id:entry.id,lemma:entry.display_de,legacy:record.legacy.map(w=>w[0]),oldTranslations:[...record.translations.uk],translation:entry.translation_uk});}

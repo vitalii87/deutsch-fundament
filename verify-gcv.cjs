@@ -8,7 +8,12 @@ const c={URL,Date,location:{href:'https://example.com/?lang=en',hash:'#grundwort
 const files=['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','languages.js','gcv-ui.js','library.js'];
 for(const f of files)vm.runInContext(read(f),c,{filename:f});
 const app=read('app.js'),run=s=>vm.runInContext(s,c);vm.runInContext(app.slice(0,app.indexOf('const renderers=')),c);
-assert.deepEqual(JSON.parse(JSON.stringify(c.GCV_DATA)),seed,'Generated data must match supplied JSON');
+assert.deepEqual(JSON.parse(JSON.stringify(c.GCV_DATA.entries.slice(0,500))),seed.entries,'Original entries must remain byte-equivalent after parsing');
+assert.equal(c.GCV_DATA.entries.length,1000);assert.equal(new Set(c.GCV_DATA.entries.map(e=>c.GCV.key(e.lemma,e.pos))).size,1000);
+assert.equal(new Set(c.GCV_DATA.entries.map(e=>e.id)).size,1000);assert.equal(c.GCV.visible({limit:1000}).length,1000);
+const b1=c.GCV_DATA.entries.slice(500);assert.equal(new Set(b1.map(e=>e.category_uk)).size,10);
+for(const e of b1){assert.equal(e.cefr_status,'editorial_estimate');if(e.pos==='noun')assert(['der','die','das'].includes(e.article));for(const lang of ['en','ru'])assert(c.GCV_TRANSLATIONS[e.id][lang].trim());}
+const fullImport=c.GCV.build(c.FUNDAMENT.words,[c.GCV_DATA]);const repeatedFull=c.GCV.build(c.FUNDAMENT.words,[c.GCV_DATA,c.GCV_DATA]);assert.equal(fullImport.records.length,repeatedFull.records.length);assert.equal(fullImport.byExternalId.size,1000);
 assert.equal(seed.entries.length,500);assert.equal(new Set(seed.entries.map(e=>c.GCV.key(e.lemma,e.pos))).size,500);assert.equal(new Set(seed.entries.map(e=>e.id)).size,500);
 for(const e of seed.entries){assert(e.translation_uk&&e.lemma&&e.pos&&e.learning_order>0);if(e.pos==='noun')assert(['der','die','das'].includes(e.article));for(const lang of ['en','ru'])assert(c.GCV_TRANSLATIONS[e.id][lang].trim());}
 assert.equal(seed.patterns.length,20);assert.equal(seed.examples.length,10);assert(seed.examples.every(e=>e.closed_vocabulary_verified===false));
@@ -33,6 +38,9 @@ const category=seed.entries[0].category_uk;assert(c.GCV.visible({limit:500,categ
 run("persist();gcvState.limit=500;gcvState.selected.add('gcv-0027');gcvUpdateStatus('gcv-0027','known');gcvState.drafts['de-uk:uk:gcv-0027']='іти';saveGCV();");
 const after=JSON.parse(storage.get('fundament-v1'));for(const [k,v] of Object.entries(legacySaved))assert.deepEqual(after[k],v,'Lost legacy field '+k);
 const savedGCV=JSON.parse(storage.get('fundament-gcv-v1'));assert(savedGCV.selected.includes('gcv-0027'));assert.equal(savedGCV.progress['gcv-0027'].status,'known');assert.equal(savedGCV.drafts['de-uk:uk:gcv-0027'],'іти');
+run("gcvOpenBlock('501-1000')");assert.equal(run('gcvWords().length'),500);assert.equal(run('gcvWords()[0].entry.id'),'gcv-0501');assert.equal(run('gcvWords().at(-1).entry.id'),'gcv-1000');assert.equal(run("gcvState.progress['gcv-0027'].status"),'known');
+assert(run('renderGCV()').includes('href="#grundwortschatz/501-1000"'),'Manual block link must exist independently of progress');
+run("gcvUpdateStatus('gcv-0501','known');gcvOpenBlock('1-500')");assert.equal(run("gcvState.progress['gcv-0501'].status"),'known');assert.equal(run('gcvWords().length'),500);
 run("state.query='';gcvState.limit=300;gcvState.range='new'");
 assert.equal(run('gcvWords().length'),200);assert.equal(run('gcvWords()[0].entry.learning_order'),101);assert.equal(run('gcvWords().at(-1).entry.learning_order'),300);
 run('gcvState.limit=500');assert.equal(run('gcvWords().length'),200);assert.equal(run('gcvWords()[0].entry.learning_order'),301);
@@ -41,6 +49,9 @@ run("state.query='';gcvState.limit=500;gcvState.range='all';gcvState.view='cards
 const strip=s=>s.replace(/<[^>]*>/g,' ').replace(/&[^;]+;/g,' ');
 for(const lang of ['uk','en','de','ru']){
  c.I18N.setLanguage(lang);
+ run("gcvOpenBlock('501-1000');gcvState.pageSize=90");
+ for(let page=0;page<6;page++){run('gcvState.page='+page);const html=run('renderGCV()');if(['en','de'].includes(lang))assert(!/[А-Яа-яІіЇїЄєҐґ]/.test(strip(html)),'B1 translation '+lang);if(lang==='ru')assert(!/[іІїЇєЄґҐ]/.test(strip(html)),'B1 Russian');assert.equal((html.match(/data-gcv-id=/g)||[]).length,Math.min(90,500-page*90));}
+ run("gcvOpenBlock('1-500')");
  for(const paper of ['A4','A5']){
   run('state.paper='+JSON.stringify(paper));
   for(const size of [30,60,90])for(let page=0;page<Math.ceil(500/size);page++){
@@ -79,6 +90,12 @@ const blocked={GCV_DATA:c.GCV_DATA,localStorage:{getItem(){throw Error('blocked'
 run("render=()=>{};window.scrollTo=()=>{};document={querySelector:()=>({value:''})}");
 vm.runInContext(app.slice(app.indexOf('function route(){'),app.indexOf("$('#search').addEventListener")),c);
 for(const id of [...c.FUNDAMENT.modules.map(m=>m.id),...c.SHEET_LIBRARY.sheets.map(s=>'sheet/'+s.id)]){c.location.hash='#'+id;run('route()');assert.equal(run('state.module'),id.startsWith('sheet/')?'ready':id);}
+for(const [route,first] of [['501-1000',501],['1-500',1]]){c.location.hash='#grundwortschatz/'+route;run('route()');assert.equal(run('state.module'),'grundwortschatz');assert.equal(run('gcvWords()[0].entry.learning_order'),first);}
+// Fresh storage and a direct URL can open the next block without completing or marking the base.
+run("gcvState.progress={};gcvOpenBlock('501-1000')");assert.equal(run('Object.keys(gcvState.progress).length'),0);assert.equal(run('gcvWords().length'),500);
 const near=seed.entries.flatMap(e=>c.FUNDAMENT.words.filter(w=>c.GCV.normalise(w[0])===c.GCV.normalise(e.lemma)&&!fresh.byExternalId.get(e.id).legacy.includes(w)).map(w=>({id:e.id,lemma:e.lemma,pos:e.pos,legacyWord:w[0],legacyPos:w[8],reason:'Different part of speech; retained separately'})));
-if(process.argv.includes('--report'))fs.writeFileSync(path.join(__dirname,'gcv-import-report.json'),JSON.stringify({seedEntries:500,legacyEntries:240,canonicalEntries:fresh.records.length,merged:fresh.report.merged,newIds:fresh.report.added,ambiguous:fresh.report.ambiguous,legacyDuplicates:fresh.report.legacyDuplicates,nearMatchesKeptSeparate:near},null,2)+'\n');
-console.log(`Passed GCV: 500 entries, cumulative 100/300/500; ${fresh.report.merged.length} merged, ${fresh.report.added.length} new; 4 languages, all card pages A4/A5; 4 practice modes; 20 patterns/10 definitions; idempotency, extension, old routes, storage preservation and rehydration.`);
+if(process.argv.includes('--report')){
+ fs.writeFileSync(path.join(__dirname,'gcv-import-report.json'),JSON.stringify({seedEntries:500,legacyEntries:240,canonicalEntries:fresh.records.length,merged:fresh.report.merged,newIds:fresh.report.added,ambiguous:fresh.report.ambiguous,legacyDuplicates:fresh.report.legacyDuplicates,nearMatchesKeptSeparate:near},null,2)+'\n');
+ fs.writeFileSync(path.join(__dirname,'gcv-extension-report.json'),JSON.stringify({totalGcvEntries:1000,extensionEntries:500,legacyEntries:240,canonicalEntries:fullImport.records.length,merged:fullImport.report.merged.filter(m=>Number(m.id.slice(4))>500),newIds:fullImport.report.added.filter(id=>Number(id.slice(4))>500),ambiguous:fullImport.report.ambiguous,aliases:b1.filter(e=>e.legacy_aliases).map(e=>({id:e.id,lemma:e.lemma,aliases:e.legacy_aliases}))},null,2)+'\n');
+}
+console.log(`Passed GCV: 1000 unique entries; original 500 preserved; two manually accessible blocks; 4 languages and practice modes; print layouts, translated search, direct routes, empty-history access and progress preservation.`);

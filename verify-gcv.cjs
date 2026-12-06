@@ -21,6 +21,8 @@ assert.equal(c.FUNDAMENT.words.length,240);assert.equal(fresh.report.legacyDupli
 for(const match of fresh.report.merged){const r=fresh.byExternalId.get(match.id);assert(r.legacy.length);const e=seed.entries.find(e=>e.id===match.id);for(const w of r.legacy){assert(r.translations.uk.includes(w[3]));if(e.pos==='noun')assert.equal(e.article,w[1]);}assert(r.translations.uk.includes(e.translation_uk));}
 assert.notEqual(fresh.byExternalId.get('gcv-0022'),fresh.byExternalId.get('gcv-0103'),'sein verb and determiner stay separate');
 assert.notEqual(fresh.byExternalId.get('gcv-0146'),fresh.byExternalId.get('gcv-0335'),'essen verb and Essen noun stay separate');
+const pluralRows=run("gcvWordRows(GCV.visible({limit:500}).filter(x=>x.entry.number==='plural_only_in_this_entry'))");
+assert.equal((pluralRows.match(/<strong class="p"/g)||[]).length,2,'Eltern and Leute use the plural colour');
 const future={entries:[{id:'gcv-0501',lemma:'Erweiterung',display_de:'die Erweiterung',pos:'noun',article:'die',translation_uk:'розширення',learning_order:501,tier:4}]};
 const expanded=c.GCV.build(c.FUNDAMENT.words,[seed,future]);assert.equal(expanded.byExternalId.size,501);assert.equal(expanded.byExternalId.get('gcv-0027').id,fresh.byExternalId.get('gcv-0027').id);
 assert.throws(()=>c.GCV.build(c.FUNDAMENT.words,[seed,{entries:[{...seed.entries[0],lemma:'different'}]}]),/Conflicting external ID/);

@@ -1,5 +1,6 @@
 /* UI translations are separate from the explicitly Ukrainian seed meanings. */
 window.GCV_LOCALES = {
+ 'Лише множина':['Plural only','Nur Plural','Только множественное число'],
  'Мова перекладу':['Translation language','Übersetzungssprache','Язык перевода'],
  'Автоматично':['Automatic','Automatisch','Автоматически'],
  'Обрати':['Select','Auswählen','Выбрать'],

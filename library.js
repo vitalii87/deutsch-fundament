@@ -1,7 +1,7 @@
 // Відображення готових аркушів. Усі дані доступні локально.
 function currentSheet(){return SHEET_LIBRARY.sheets.find(s=>s.id===state.sheetId);}
 function levelRank(level){return SHEET_LIBRARY.levels.indexOf(level);}
-function availableSheets(){return SHEET_LIBRARY.sheets.filter(s=>state.levelOnly?s.level===state.level:levelRank(s.level)<=levelRank(state.level));}
+function availableSheets(){return SHEET_LIBRARY.sheets.filter(s=>state.levelFilter==='all'||s.level===state.levelFilter);}
 function tagged(text){
   text=I18N.t(text);
   let out='',end=0;
@@ -33,14 +33,14 @@ function renderReadySheet(){
 }
 function ruleDetails(s){return s.more?`<details class="rule-details no-print"><summary>Детальніше про правило</summary><p>${tagged(s.more)}</p><p class="details-print-note">На друк іде коротка нагадувалка вище; розгорнуте пояснення залишається на екрані.</p></details>`:'';}
 function renderLevelPanel(){
-  $('#level').value=state.level;$('#levelOnly').checked=state.levelOnly;
-  $('#level-note').textContent=state.levelOnly?`Лише ${state.module==='dictionary'?'слова':'аркуші'} ${state.level}`:`Усі опори від A1 до ${state.level}`;
+  $('#level').value=state.levelFilter;
+  $('#level-note').textContent=state.levelFilter==='all'?'Усі рівні A1–C1':`${I18N.t('Лише рівень')} ${state.levelFilter}`;
   document.body.classList.toggle('library-view',state.module==='library');
   document.body.classList.toggle('ready-view',state.module==='ready');
   document.body.classList.toggle('gcv-view',state.module==='grundwortschatz');
   document.body.classList.toggle('paper-preview',state.module==='ready'&&state.paperPreview);
   $('#level-panel').hidden=!['library','ready','dictionary'].includes(state.module);
-  $('.level-label').textContent=state.module==='grundwortschatz'?'GCV-'+gcvState.limit:state.level;
+  $('.level-label').textContent=state.module==='grundwortschatz'?'GCV-'+gcvState.limit:state.levelFilter==='all'?'A1–C1':state.levelFilter;
   $('.sidebar-caption').textContent='ТВОЯ БІБЛІОТЕКА · A1–C1';
   ['#print','#print-top'].forEach(id=>{$(id).disabled=state.module==='library';$(id).title=state.module==='library'?'Спочатку відкрий аркуш':'';});
   $('#genitive').closest('label').hidden=['library','ready','dictionary','grundwortschatz'].includes(state.module);

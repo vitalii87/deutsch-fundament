@@ -1,5 +1,10 @@
 /* UI translations are separate from the explicitly Ukrainian seed meanings. */
 window.GCV_LOCALES = {
+ 'Рівень матеріалів':['Material level','Niveaustufe','Уровень материалов'],
+ 'Усі рівні':['All levels','Alle Niveaus','Все уровни'],
+ 'Усі рівні A1–C1':['All levels A1–C1','Alle Niveaus A1–C1','Все уровни A1–C1'],
+ 'Лише рівень':['Only level','Nur Niveau','Только уровень'],
+ 'Обери всі рівні або один конкретний.':['Choose all levels or one specific level.','Wähle alle Niveaus oder ein bestimmtes Niveau.','Выбери все уровни или один конкретный.'],
  'Навчальні блоки':['Learning blocks','Lernblöcke','Учебные блоки'],
  'База: 1–500':['Core: 1–500','Basis: 1–500','База: 1–500'],
  'Далі: 501–1000 · B1':['Next: 501–1000 · B1','Weiter: 501–1000 · B1','Далее: 501–1000 · B1'],

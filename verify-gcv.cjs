@@ -36,6 +36,7 @@ for(const [q,lemma] of [['вода','Wasser'],['water','Wasser'],['вода','Wa
 assert(c.GCV.visible({limit:500,pos:'noun'}).every(x=>x.entry.pos==='noun'));
 const category=seed.entries[0].category_uk;assert(c.GCV.visible({limit:500,category}).every(x=>x.entry.category_uk===category));
 run("persist();gcvState.limit=500;gcvState.selected.add('gcv-0027');gcvUpdateStatus('gcv-0027','known');gcvState.drafts['de-uk:uk:gcv-0027']='іти';saveGCV();");
+assert.equal(run('state.levelFilter'),'all','Legacy level settings must not hide higher levels by default');
 const after=JSON.parse(storage.get('fundament-v1'));for(const [k,v] of Object.entries(legacySaved))assert.deepEqual(after[k],v,'Lost legacy field '+k);
 const savedGCV=JSON.parse(storage.get('fundament-gcv-v1'));assert(savedGCV.selected.includes('gcv-0027'));assert.equal(savedGCV.progress['gcv-0027'].status,'known');assert.equal(savedGCV.drafts['de-uk:uk:gcv-0027'],'іти');
 run("gcvOpenBlock('501-1000')");assert.equal(run('gcvWords().length'),500);assert.equal(run('gcvWords()[0].entry.id'),'gcv-0501');assert.equal(run('gcvWords().at(-1).entry.id'),'gcv-1000');assert.equal(run("gcvState.progress['gcv-0027'].status"),'known');

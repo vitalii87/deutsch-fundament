@@ -15,7 +15,7 @@ for(const lang of ['en','de']){
   }
   assert.equal(check("I18N.t(D.words.find(w=>w[0]==='Mutter')[3])"),lang==='en'?'mother':'Mutter');
   assert.equal(c.I18N.t('мати'),lang==='en'?'to have':'haben');
-  check("state.level='C1';state.levelOnly=false;state.query='';state.wordKind='Усе';state.filter='Усе'");
+  check("state.levelFilter='all';state.query='';state.wordKind='Усе';state.filter='Усе'");
   assert.equal(check('visibleWords().length'),240);
   assert(!/[А-Яа-яІіЇїЄєҐґ]/.test(c.I18N.t(check('renderDictionary()').replace(/<[^>]*>/g,' '))));
   check("state.query="+JSON.stringify(lang==='en'?'responsibility':'Verantwortung'));
@@ -24,6 +24,14 @@ for(const lang of ['en','de']){
     check('state.sheetId='+JSON.stringify(sheet.id));
     assert(!/[А-Яа-яІіЇїЄєҐґ]/.test(c.I18N.t(check('renderReadySheet()').replace(/<[^>]*>/g,' '))),sheet.id+' '+lang);
   }
+}
+// All levels is the default even when legacy settings contained a lower level.
+check("state.query='';state.filter='Усе'");
+for(const level of ['all',...c.SHEET_LIBRARY.levels]){
+ check('state.levelFilter='+JSON.stringify(level));
+ assert.equal(check('availableSheets().length'),level==='all'?59:c.SHEET_LIBRARY.sheets.filter(s=>s.level===level).length);
+ assert.equal(check('visibleWords().length'),level==='all'?240:c.FUNDAMENT.words.filter(w=>w[7]===level).length);
+ assert(check("availableSheets().every(s=>state.levelFilter==='all'||s.level===state.levelFilter)"));
 }
 // Russian is a complete parallel catalogue; German examples stay German.
 c.I18N.setLanguage('ru');
@@ -35,7 +43,7 @@ for(const source of Object.keys(c.FUNDAMENT_LOCALES)){
 assert.equal(c.I18N.t('Мій рівень'),'Мой уровень');
 assert.equal(c.I18N.t('мати'),'иметь');
 assert.equal(check("I18N.t(D.words.find(w=>w[0]==='Mutter')[3])"),'мама; мать');
-check("state.level='C1';state.levelOnly=false;state.filter='Усе';state.wordKind='Усе';state.query='ответственность'");
+check("state.levelFilter='all';state.filter='Усе';state.wordKind='Усе';state.query='ответственность'");
 assert(check("visibleWords().some(w=>w[0]==='Verantwortung')"),'Russian vocabulary search');
 check("state.query=''");
 for(const sheet of c.SHEET_LIBRARY.sheets){

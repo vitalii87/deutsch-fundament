@@ -1,0 +1,500 @@
+I|я
+you (singular)|ты
+he|он
+she; they; you (formal: Sie)|она; они; Вы (Sie)
+it|оно
+we|мы
+you (plural, informal)|вы (неформально)
+one; people in general|неопределённое лицо; люди
+oneself|себя
+someone|кто-то
+nobody|никто
+something|что-то
+nothing|ничто
+everything|всё
+who|кто
+what|что
+this|этот
+each; every|каждый
+definite article (der, die, das)|определённый артикль (der, die, das)
+indefinite article|неопределённый артикль
+no; not any|никакой; не
+to be|быть
+to have|иметь
+to become|становиться
+to make; to do|делать
+to do; to act|делать; действовать
+to go; to walk|идти
+to come|приходить
+to give|давать
+to take|брать
+to happen|случаться
+to live|жить
+to die|умирать
+to need|нуждаться
+to want|хотеть
+can; to be able to|мочь
+must; to have to|быть должным; быть вынужденным
+should; to be supposed to|следует; быть обязанным
+may; to be allowed to|иметь разрешение
+to know (a fact)|знать
+to think|думать
+to believe; to think|верить; считать
+to feel|чувствовать
+to see|видеть
+to hear|слышать
+to say|говорить; сказать
+to understand|понимать
+human being; person|человек
+thing|вещь
+part|часть
+time|время
+place|место
+kind; way|вид; способ
+reason|причина
+good|хороший; добрый
+bad|плохой
+big; large|большой
+small|малый; маленький
+same; equal|одинаковый
+different; differently|другой; иначе
+much; a lot|много
+little; not much|мало
+new|новый
+old|старый
+important|важный
+possible|возможный
+and|и
+or|или
+but|но
+if; when|если; когда
+because|потому что
+that (conjunction)|что (союз)
+so that|чтобы
+whether; if|ли; если
+not|не
+only|только
+also; too|тоже; также
+so; in this way|так; таким образом
+now|сейчас
+then|тогда
+here|здесь
+always|всегда
+never|никогда
+still; yet|ещё
+how|как
+where|где
+when|когда
+why|почему
+in; into|в
+at; on; by|у; на; возле
+on; onto|на
+with|с
+from; of|от; из
+to|к
+for|для
+without|без
+over; about|над; о
+under; among|под; среди
+at; near; with|у; возле
+out of; from|из
+my|мой
+your (singular)|твой
+his; its|его
+her; their; your (formal: Ihr)|её; их; Ваш (Ihr)
+our|наш
+your (plural, informal)|ваш
+to get; to receive|получать
+to stay; to remain|оставаться
+to like|любить; нравиться
+end|конец
+beginning|начало
+world|мир
+life|жизнь
+name|имя; название
+for; because|ведь; потому что
+when (single past event); than|когда (однократно в прошлом); чем
+very|очень
+there; here|там; тут
+already|уже
+to let; to leave|позволять; оставлять
+to bring|приносить
+to use|использовать
+to change|изменять
+to arise; to come into being|возникать
+to begin|начинать
+to stop|прекращать
+to move|двигать
+to hold|держать
+to find|находить
+to look for|искать
+to lose|терять
+to help|помогать
+to try|пытаться
+to work; to function|работать; функционировать
+to open|открывать
+to close|закрывать
+to seat; to put|сажать; ставить
+to put upright|ставить
+to lay; to put down|класть
+to stand|стоять
+to lie|лежать
+to sit|сидеть
+to wait|ждать
+to work|работать
+to play|играть
+to eat|есть
+to drink|пить
+to sleep|спать
+to travel; to drive|ехать
+to know; to be familiar with|знать; быть знакомым
+to mean; to think|считать; иметь в виду
+to speak|говорить
+to ask|спрашивать
+to answer|отвечать
+to explain|объяснять
+to show|показывать
+to mean; to signify|означать
+to learn|учиться
+to forget|забывать
+to remember|вспоминать
+to decide|решать
+to compare|сравнивать
+to recognise|распознавать
+to expect|ожидать
+to read|читать
+to write|писать
+thing; matter|вещь; дело
+state; condition|состояние
+form; shape|форма
+space|пространство
+body|тело
+force; strength|сила
+energy|энергия
+direction|направление
+way; path|путь
+goal|цель
+consequence|следствие
+result|результат
+problem|проблема
+solution|решение
+possibility|возможность
+change|изменение
+difference|различие
+connection; relationship|связь; отношения
+system|система
+information|информация
+idea|идея
+opinion|мнение
+feeling|чувство
+experience|опыт
+meaning|значение
+rule|правило
+task|задание
+amount; quantity|количество
+value|ценность; значение
+strong|сильный
+weak|слабый
+simple|простой
+difficult|сложный
+fast|быстрый
+slow|медленный
+near; close|близкий
+far|далёкий
+correct|правильный
+wrong|неправильный
+different; various|разный
+safe; certain|безопасный; уверенный
+uncertain; unreliable|неуверенный; ненадёжный
+free|свободный
+dependent|зависимый
+full|полный
+empty|пустой
+open|открытый
+closed|закрытый
+necessary|необходимый
+similar|похожий
+especially; special|особенно; особый
+shared; together|общий; совместный
+normal|нормальный
+really; real|действительно; действительный
+impossible|невозможный
+unimportant|неважный
+although|хотя
+but rather (after a negative)|а (после отрицания)
+as soon as|как только
+before|прежде чем
+after|после того как
+while; whereas|пока; тогда как
+therefore|поэтому
+nevertheless|несмотря на это
+otherwise|иначе
+so; therefore|итак; следовательно
+namely; you see; because|а именно; ведь
+either (in either … or)|либо (в конструкции)
+perhaps|возможно
+probably|вероятно
+approximately|приблизительно
+exactly|точно
+enough|достаточно
+more|больше
+less; fewer|меньше
+almost|почти
+never|никогда
+sometimes|иногда
+often|часто
+rarely|редко
+again|снова
+together|вместе
+alone|один; в одиночестве
+oneself; even|сам
+there|там
+above; upstairs|наверху
+below; downstairs|внизу
+before; in front of|перед; до
+after; to|после; в направлении
+behind|за
+next to|рядом с
+between|между
+through|через
+against; around (time)|против; около (время)
+around; at (time)|вокруг; в (время)
+until; as far as|до
+since; for (time)|с; начиная с
+from; starting at|от; начиная с
+because of|из-за; по причине
+to buy|покупать
+to pay|платить
+to live; to reside|жить; проживать
+to wash|мыть; стирать
+to pull|тянуть
+to press; to push|нажимать
+to fall|падать
+to grow|расти
+to meet|встречать
+to request; to ask for|просить
+to hope|надеяться
+to plan|планировать
+to reach; to achieve|достигать
+to manage; to create|справляться; создавать
+to solve|решать
+to choose; to elect|выбирать
+to check; to examine|проверять
+to belong|принадлежать
+to be missing; to lack|не хватать
+to be enough; to pass|хватать; подавать
+to divide; to share|делить
+to connect|соединять
+to separate|разделять
+to protect|защищать
+to prevent|предотвращать
+to allow|позволять
+to forbid|запрещать
+to determine|определять
+to develop|развивать
+to improve|улучшать
+person|лицо; человек
+word|слово
+to cause|вызывать; причинять
+to lead; to result in|вести; приводить
+to describe|описывать
+to sell|продавать
+to cost|стоить
+to carry; to wear|носить
+to clean|чистить
+to cook|готовить еду
+to cut|резать
+to rise|подниматься
+to sink; to fall|опускаться
+to send|отправлять
+to fetch; to collect|забирать; приносить
+to visit|посещать
+to call|звать
+to phone|звонить
+to thank|благодарить
+to love|любить
+to wish|желать
+to be correct; to vote|быть правильным; голосовать
+to receive; to preserve|получать; сохранять
+child|ребёнок
+man|мужчина
+woman|женщина
+family|семья
+friend (male)|друг
+friend (female)|подруга
+parents|родители
+mother|мать
+father|отец
+people|люди
+group|группа
+house|дом
+flat; apartment|квартира
+room|комната
+door|дверь
+window|окно
+food; meal|еда
+water|вода
+money|деньги
+price|цена
+work|работа
+school|школа
+city; town|город
+country; land|страна; земля
+street|улица
+car|автомобиль
+clothing|одежда
+machine|машина; механизм
+device|устройство
+tool|инструмент
+hand|рука (кисть)
+head|голова
+eye|глаз
+ear|ухо
+mouth|рот
+heart|сердце
+pain|боль
+health|здоровье
+help|помощь
+sentence|предложение
+language|язык
+question|вопрос
+answer|ответ
+text|текст
+picture; image|изображение
+number|число
+day|день
+night|ночь
+week|неделя
+month|месяц
+year|год
+hour|час
+minute|минута
+air|воздух
+fire|огонь
+earth; Earth|земля; Земля
+light|свет
+animal|животное
+plant|растение
+tree|дерево
+sun|солнце
+weather|погода
+high|высокий
+low|низкий
+long|длинный
+short|короткий
+warm|тёплый
+cold|холодный
+hot|горячий
+bright; light|светлый
+dark|тёмный
+hard|твёрдый
+soft|мягкий
+heavy; difficult|тяжёлый
+light; easy|лёгкий
+clean|чистый
+dirty|грязный
+dry|сухой
+wet|мокрый
+healthy|здоровый
+ill; sick|больной
+dead|мёртвый
+alive|живой
+finished; ready|готовый
+ready; prepared|готовый; подготовленный
+broken|сломанный
+expensive|дорогой
+cheap|дешёвый
+beautiful|красивый
+ugly|уродливый
+loud|громкий
+quiet|тихий
+today|сегодня
+yesterday|вчера
+tomorrow|завтра
+earlier; formerly|раньше
+later|позже
+soon|скоро
+immediately|немедленно
+first|сначала
+last; finally|в последний раз; в конце
+afterwards|после этого
+beforehand|перед этим
+on the left|слева
+on the right|справа
+outside|снаружи
+inside|внутри
+everywhere|везде
+somewhere|где-то
+nowhere|нигде
+which|какой; который
+both|оба
+some|некоторые
+several|несколько
+other; another|другой
+such|такой
+each other|друг друга
+zero|ноль
+one|один
+two|два
+three|три
+four|четыре
+five|пять
+six|шесть
+seven|семь
+eight|восемь
+nine|девять
+ten|десять
+hundred|сто
+thousand|тысяча
+to have an effect; to seem|действовать; производить впечатление
+to follow|следовать
+to tell; to narrate|рассказывать
+to observe|наблюдать
+to measure|измерять
+to count|считать
+to introduce; to imagine (sich)|представлять; воображать (sich)
+to fill|наполнять
+to remove; to distance|удалять; отдалять
+to add|добавлять
+to repeat|повторять
+to taste|иметь вкус; нравиться на вкус
+to smell|нюхать; пахнуть
+to touch|касаться
+to treat; to deal with|лечить; обращаться
+cause|причина
+effect|действие; влияние
+process|процесс
+function|функция
+movement|движение
+size|размер
+length|длина
+colour|цвет
+middle|середина
+boundary; border|граница
+side; page|сторона; страница
+point|точка; пункт
+order|порядок
+danger|опасность
+freedom|свобода
+right; law|право
+duty|обязанность
+state|государство
+decision|решение
+future|будущее
+past|прошлое
+certain; definite|определённый
+public|публичный
+private|частный
+positive|положительный
+negative|отрицательный
+where to|куда
+where from|откуда
+to attract; to put on|притягивать; надевать
+to be called; to mean|называться; означать
+to depend|зависеть
+opposite|противоположность
+generation|поколение
+for it; in favour of it|для этого; за это
+from it; about it|от этого; об этом
+to it; for it|к этому; для этого
+therefore; about it|из-за этого; об этом

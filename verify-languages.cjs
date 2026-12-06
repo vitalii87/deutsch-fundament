@@ -4,7 +4,7 @@ const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
 const c={URL,location:{href:'https://example.com/?lang=en'},localStorage:{getItem:()=>null,setItem:()=>{}},history:{replaceState:()=>{}}};
 c.window=c;
 vm.createContext(c);
-for(const name of ['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','locales.js','russian.js','languages.js','library.js'])vm.runInContext(read(name),c);
+for(const name of ['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','languages.js','gcv-ui.js','library.js'])vm.runInContext(read(name),c);
 const app=read('app.js');vm.runInContext(app.slice(0,app.indexOf('const renderers=')),c);
 const check=(code)=>vm.runInContext(code,c);
 for(const lang of ['en','de']){

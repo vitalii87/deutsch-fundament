@@ -1,0 +1,1169 @@
+{
+  "seedEntries": 500,
+  "legacyEntries": 240,
+  "canonicalEntries": 676,
+  "merged": [
+    {
+      "id": "gcv-0027",
+      "lemma": "gehen",
+      "legacy": [
+        "gehen"
+      ],
+      "oldTranslations": [
+        "іти"
+      ],
+      "translation": "йти"
+    },
+    {
+      "id": "gcv-0028",
+      "lemma": "kommen",
+      "legacy": [
+        "kommen"
+      ],
+      "oldTranslations": [
+        "приходити; приїжджати"
+      ],
+      "translation": "приходити"
+    },
+    {
+      "id": "gcv-0055",
+      "lemma": "gut",
+      "legacy": [
+        "gut"
+      ],
+      "oldTranslations": [
+        "добрий; хороший"
+      ],
+      "translation": "добрий"
+    },
+    {
+      "id": "gcv-0057",
+      "lemma": "groß",
+      "legacy": [
+        "groß"
+      ],
+      "oldTranslations": [
+        "великий; високий"
+      ],
+      "translation": "великий"
+    },
+    {
+      "id": "gcv-0058",
+      "lemma": "klein",
+      "legacy": [
+        "klein"
+      ],
+      "oldTranslations": [
+        "маленький"
+      ],
+      "translation": "малий"
+    },
+    {
+      "id": "gcv-0063",
+      "lemma": "neu",
+      "legacy": [
+        "neu"
+      ],
+      "oldTranslations": [
+        "новий"
+      ],
+      "translation": "новий"
+    },
+    {
+      "id": "gcv-0064",
+      "lemma": "alt",
+      "legacy": [
+        "alt"
+      ],
+      "oldTranslations": [
+        "старий"
+      ],
+      "translation": "старий"
+    },
+    {
+      "id": "gcv-0114",
+      "lemma": "der Name",
+      "legacy": [
+        "Name"
+      ],
+      "oldTranslations": [
+        "ім’я"
+      ],
+      "translation": "ім’я, назва"
+    },
+    {
+      "id": "gcv-0144",
+      "lemma": "arbeiten",
+      "legacy": [
+        "arbeiten"
+      ],
+      "oldTranslations": [
+        "працювати"
+      ],
+      "translation": "працювати"
+    },
+    {
+      "id": "gcv-0146",
+      "lemma": "essen",
+      "legacy": [
+        "essen"
+      ],
+      "oldTranslations": [
+        "їсти"
+      ],
+      "translation": "їсти"
+    },
+    {
+      "id": "gcv-0147",
+      "lemma": "trinken",
+      "legacy": [
+        "trinken"
+      ],
+      "oldTranslations": [
+        "пити"
+      ],
+      "translation": "пити"
+    },
+    {
+      "id": "gcv-0152",
+      "lemma": "sprechen",
+      "legacy": [
+        "sprechen"
+      ],
+      "oldTranslations": [
+        "говорити"
+      ],
+      "translation": "говорити"
+    },
+    {
+      "id": "gcv-0155",
+      "lemma": "erklären",
+      "legacy": [
+        "erklären"
+      ],
+      "oldTranslations": [
+        "пояснювати"
+      ],
+      "translation": "пояснювати"
+    },
+    {
+      "id": "gcv-0158",
+      "lemma": "lernen",
+      "legacy": [
+        "lernen"
+      ],
+      "oldTranslations": [
+        "вчити; вчитися"
+      ],
+      "translation": "вчитися"
+    },
+    {
+      "id": "gcv-0159",
+      "lemma": "vergessen",
+      "legacy": [
+        "vergessen"
+      ],
+      "oldTranslations": [
+        "забувати"
+      ],
+      "translation": "забувати"
+    },
+    {
+      "id": "gcv-0162",
+      "lemma": "vergleichen",
+      "legacy": [
+        "vergleichen"
+      ],
+      "oldTranslations": [
+        "порівнювати"
+      ],
+      "translation": "порівнювати"
+    },
+    {
+      "id": "gcv-0176",
+      "lemma": "das Ziel",
+      "legacy": [
+        "Ziel"
+      ],
+      "oldTranslations": [
+        "мета"
+      ],
+      "translation": "мета"
+    },
+    {
+      "id": "gcv-0184",
+      "lemma": "die Beziehung",
+      "legacy": [
+        "Beziehung"
+      ],
+      "oldTranslations": [
+        "стосунок; зв’язок"
+      ],
+      "translation": "зв’язок, стосунки"
+    },
+    {
+      "id": "gcv-0188",
+      "lemma": "die Meinung",
+      "legacy": [
+        "Meinung"
+      ],
+      "oldTranslations": [
+        "думка; погляд"
+      ],
+      "translation": "думка"
+    },
+    {
+      "id": "gcv-0190",
+      "lemma": "die Erfahrung",
+      "legacy": [
+        "Erfahrung"
+      ],
+      "oldTranslations": [
+        "досвід; пережитий випадок"
+      ],
+      "translation": "досвід"
+    },
+    {
+      "id": "gcv-0193",
+      "lemma": "die Aufgabe",
+      "legacy": [
+        "Aufgabe"
+      ],
+      "oldTranslations": [
+        "завдання"
+      ],
+      "translation": "завдання"
+    },
+    {
+      "id": "gcv-0215",
+      "lemma": "notwendig",
+      "legacy": [
+        "notwendig"
+      ],
+      "oldTranslations": [
+        "необхідний"
+      ],
+      "translation": "необхідний"
+    },
+    {
+      "id": "gcv-0216",
+      "lemma": "ähnlich",
+      "legacy": [
+        "ähnlich"
+      ],
+      "oldTranslations": [
+        "подібний"
+      ],
+      "translation": "схожий"
+    },
+    {
+      "id": "gcv-0229",
+      "lemma": "deshalb",
+      "legacy": [
+        "deshalb"
+      ],
+      "oldTranslations": [
+        "тому"
+      ],
+      "translation": "тому"
+    },
+    {
+      "id": "gcv-0230",
+      "lemma": "trotzdem",
+      "legacy": [
+        "trotzdem"
+      ],
+      "oldTranslations": [
+        "попри це"
+      ],
+      "translation": "попри це"
+    },
+    {
+      "id": "gcv-0266",
+      "lemma": "kaufen",
+      "legacy": [
+        "kaufen"
+      ],
+      "oldTranslations": [
+        "купувати"
+      ],
+      "translation": "купувати"
+    },
+    {
+      "id": "gcv-0267",
+      "lemma": "bezahlen",
+      "legacy": [
+        "bezahlen"
+      ],
+      "oldTranslations": [
+        "оплачувати"
+      ],
+      "translation": "платити"
+    },
+    {
+      "id": "gcv-0268",
+      "lemma": "wohnen",
+      "legacy": [
+        "wohnen"
+      ],
+      "oldTranslations": [
+        "жити; мешкати"
+      ],
+      "translation": "мешкати"
+    },
+    {
+      "id": "gcv-0278",
+      "lemma": "erreichen",
+      "legacy": [
+        "erreichen"
+      ],
+      "oldTranslations": [
+        "досягати"
+      ],
+      "translation": "досягати"
+    },
+    {
+      "id": "gcv-0284",
+      "lemma": "fehlen",
+      "legacy": [
+        "fehlen"
+      ],
+      "oldTranslations": [
+        "бути відсутнім; бракувати"
+      ],
+      "translation": "бракувати"
+    },
+    {
+      "id": "gcv-0313",
+      "lemma": "anrufen",
+      "legacy": [
+        "anrufen"
+      ],
+      "oldTranslations": [
+        "телефонувати"
+      ],
+      "translation": "телефонувати"
+    },
+    {
+      "id": "gcv-0319",
+      "lemma": "das Kind",
+      "legacy": [
+        "Kind"
+      ],
+      "oldTranslations": [
+        "дитина"
+      ],
+      "translation": "дитина"
+    },
+    {
+      "id": "gcv-0320",
+      "lemma": "der Mann",
+      "legacy": [
+        "Mann"
+      ],
+      "oldTranslations": [
+        "чоловік"
+      ],
+      "translation": "чоловік"
+    },
+    {
+      "id": "gcv-0321",
+      "lemma": "die Frau",
+      "legacy": [
+        "Frau"
+      ],
+      "oldTranslations": [
+        "жінка; пані"
+      ],
+      "translation": "жінка"
+    },
+    {
+      "id": "gcv-0322",
+      "lemma": "die Familie",
+      "legacy": [
+        "Familie"
+      ],
+      "oldTranslations": [
+        "родина"
+      ],
+      "translation": "сім’я"
+    },
+    {
+      "id": "gcv-0323",
+      "lemma": "der Freund",
+      "legacy": [
+        "Freund"
+      ],
+      "oldTranslations": [
+        "друг"
+      ],
+      "translation": "друг"
+    },
+    {
+      "id": "gcv-0324",
+      "lemma": "die Freundin",
+      "legacy": [
+        "Freundin"
+      ],
+      "oldTranslations": [
+        "подруга"
+      ],
+      "translation": "подруга"
+    },
+    {
+      "id": "gcv-0326",
+      "lemma": "die Mutter",
+      "legacy": [
+        "Mutter"
+      ],
+      "oldTranslations": [
+        "мама; мати"
+      ],
+      "translation": "мати"
+    },
+    {
+      "id": "gcv-0327",
+      "lemma": "der Vater",
+      "legacy": [
+        "Vater"
+      ],
+      "oldTranslations": [
+        "батько"
+      ],
+      "translation": "батько"
+    },
+    {
+      "id": "gcv-0330",
+      "lemma": "das Haus",
+      "legacy": [
+        "Haus"
+      ],
+      "oldTranslations": [
+        "будинок"
+      ],
+      "translation": "будинок"
+    },
+    {
+      "id": "gcv-0331",
+      "lemma": "die Wohnung",
+      "legacy": [
+        "Wohnung"
+      ],
+      "oldTranslations": [
+        "квартира"
+      ],
+      "translation": "квартира"
+    },
+    {
+      "id": "gcv-0332",
+      "lemma": "das Zimmer",
+      "legacy": [
+        "Zimmer"
+      ],
+      "oldTranslations": [
+        "кімната"
+      ],
+      "translation": "кімната"
+    },
+    {
+      "id": "gcv-0333",
+      "lemma": "die Tür",
+      "legacy": [
+        "Tür"
+      ],
+      "oldTranslations": [
+        "двері"
+      ],
+      "translation": "двері"
+    },
+    {
+      "id": "gcv-0334",
+      "lemma": "das Fenster",
+      "legacy": [
+        "Fenster"
+      ],
+      "oldTranslations": [
+        "вікно"
+      ],
+      "translation": "вікно"
+    },
+    {
+      "id": "gcv-0336",
+      "lemma": "das Wasser",
+      "legacy": [
+        "Wasser"
+      ],
+      "oldTranslations": [
+        "вода"
+      ],
+      "translation": "вода"
+    },
+    {
+      "id": "gcv-0337",
+      "lemma": "das Geld",
+      "legacy": [
+        "Geld"
+      ],
+      "oldTranslations": [
+        "гроші"
+      ],
+      "translation": "гроші"
+    },
+    {
+      "id": "gcv-0338",
+      "lemma": "der Preis",
+      "legacy": [
+        "Preis"
+      ],
+      "oldTranslations": [
+        "ціна"
+      ],
+      "translation": "ціна"
+    },
+    {
+      "id": "gcv-0340",
+      "lemma": "die Schule",
+      "legacy": [
+        "Schule"
+      ],
+      "oldTranslations": [
+        "школа"
+      ],
+      "translation": "школа"
+    },
+    {
+      "id": "gcv-0343",
+      "lemma": "die Straße",
+      "legacy": [
+        "Straße"
+      ],
+      "oldTranslations": [
+        "вулиця"
+      ],
+      "translation": "вулиця"
+    },
+    {
+      "id": "gcv-0345",
+      "lemma": "die Kleidung",
+      "legacy": [
+        "Kleidung"
+      ],
+      "oldTranslations": [
+        "одяг"
+      ],
+      "translation": "одяг"
+    },
+    {
+      "id": "gcv-0355",
+      "lemma": "der Schmerz",
+      "legacy": [
+        "Schmerz"
+      ],
+      "oldTranslations": [
+        "біль"
+      ],
+      "translation": "біль"
+    },
+    {
+      "id": "gcv-0356",
+      "lemma": "die Gesundheit",
+      "legacy": [
+        "Gesundheit"
+      ],
+      "oldTranslations": [
+        "здоров’я"
+      ],
+      "translation": "здоров’я"
+    },
+    {
+      "id": "gcv-0359",
+      "lemma": "die Sprache",
+      "legacy": [
+        "Sprache"
+      ],
+      "oldTranslations": [
+        "мова"
+      ],
+      "translation": "мова"
+    },
+    {
+      "id": "gcv-0365",
+      "lemma": "der Tag",
+      "legacy": [
+        "Tag"
+      ],
+      "oldTranslations": [
+        "день"
+      ],
+      "translation": "день"
+    },
+    {
+      "id": "gcv-0367",
+      "lemma": "die Woche",
+      "legacy": [
+        "Woche"
+      ],
+      "oldTranslations": [
+        "тиждень"
+      ],
+      "translation": "тиждень"
+    },
+    {
+      "id": "gcv-0369",
+      "lemma": "das Jahr",
+      "legacy": [
+        "Jahr"
+      ],
+      "oldTranslations": [
+        "рік"
+      ],
+      "translation": "рік"
+    },
+    {
+      "id": "gcv-0398",
+      "lemma": "gesund",
+      "legacy": [
+        "gesund"
+      ],
+      "oldTranslations": [
+        "здоровий"
+      ],
+      "translation": "здоровий"
+    },
+    {
+      "id": "gcv-0399",
+      "lemma": "krank",
+      "legacy": [
+        "krank"
+      ],
+      "oldTranslations": [
+        "хворий"
+      ],
+      "translation": "хворий"
+    },
+    {
+      "id": "gcv-0405",
+      "lemma": "teuer",
+      "legacy": [
+        "teuer"
+      ],
+      "oldTranslations": [
+        "дорогий"
+      ],
+      "translation": "дорогий"
+    },
+    {
+      "id": "gcv-0406",
+      "lemma": "billig",
+      "legacy": [
+        "billig"
+      ],
+      "oldTranslations": [
+        "дешевий"
+      ],
+      "translation": "дешевий"
+    },
+    {
+      "id": "gcv-0411",
+      "lemma": "heute",
+      "legacy": [
+        "heute"
+      ],
+      "oldTranslations": [
+        "сьогодні"
+      ],
+      "translation": "сьогодні"
+    },
+    {
+      "id": "gcv-0413",
+      "lemma": "morgen",
+      "legacy": [
+        "morgen"
+      ],
+      "oldTranslations": [
+        "завтра"
+      ],
+      "translation": "завтра"
+    },
+    {
+      "id": "gcv-0482",
+      "lemma": "die Entscheidung",
+      "legacy": [
+        "Entscheidung"
+      ],
+      "oldTranslations": [
+        "рішення"
+      ],
+      "translation": "рішення"
+    },
+    {
+      "id": "gcv-0493",
+      "lemma": "heißen",
+      "legacy": [
+        "heißen"
+      ],
+      "oldTranslations": [
+        "називатися; зватися"
+      ],
+      "translation": "називатися, означати"
+    }
+  ],
+  "newIds": [
+    "gcv-0001",
+    "gcv-0002",
+    "gcv-0003",
+    "gcv-0004",
+    "gcv-0005",
+    "gcv-0006",
+    "gcv-0007",
+    "gcv-0008",
+    "gcv-0009",
+    "gcv-0010",
+    "gcv-0011",
+    "gcv-0012",
+    "gcv-0013",
+    "gcv-0014",
+    "gcv-0015",
+    "gcv-0016",
+    "gcv-0017",
+    "gcv-0018",
+    "gcv-0019",
+    "gcv-0020",
+    "gcv-0021",
+    "gcv-0022",
+    "gcv-0023",
+    "gcv-0024",
+    "gcv-0025",
+    "gcv-0026",
+    "gcv-0029",
+    "gcv-0030",
+    "gcv-0031",
+    "gcv-0032",
+    "gcv-0033",
+    "gcv-0034",
+    "gcv-0035",
+    "gcv-0036",
+    "gcv-0037",
+    "gcv-0038",
+    "gcv-0039",
+    "gcv-0040",
+    "gcv-0041",
+    "gcv-0042",
+    "gcv-0043",
+    "gcv-0044",
+    "gcv-0045",
+    "gcv-0046",
+    "gcv-0047",
+    "gcv-0048",
+    "gcv-0049",
+    "gcv-0050",
+    "gcv-0051",
+    "gcv-0052",
+    "gcv-0053",
+    "gcv-0054",
+    "gcv-0056",
+    "gcv-0059",
+    "gcv-0060",
+    "gcv-0061",
+    "gcv-0062",
+    "gcv-0065",
+    "gcv-0066",
+    "gcv-0067",
+    "gcv-0068",
+    "gcv-0069",
+    "gcv-0070",
+    "gcv-0071",
+    "gcv-0072",
+    "gcv-0073",
+    "gcv-0074",
+    "gcv-0075",
+    "gcv-0076",
+    "gcv-0077",
+    "gcv-0078",
+    "gcv-0079",
+    "gcv-0080",
+    "gcv-0081",
+    "gcv-0082",
+    "gcv-0083",
+    "gcv-0084",
+    "gcv-0085",
+    "gcv-0086",
+    "gcv-0087",
+    "gcv-0088",
+    "gcv-0089",
+    "gcv-0090",
+    "gcv-0091",
+    "gcv-0092",
+    "gcv-0093",
+    "gcv-0094",
+    "gcv-0095",
+    "gcv-0096",
+    "gcv-0097",
+    "gcv-0098",
+    "gcv-0099",
+    "gcv-0100",
+    "gcv-0101",
+    "gcv-0102",
+    "gcv-0103",
+    "gcv-0104",
+    "gcv-0105",
+    "gcv-0106",
+    "gcv-0107",
+    "gcv-0108",
+    "gcv-0109",
+    "gcv-0110",
+    "gcv-0111",
+    "gcv-0112",
+    "gcv-0113",
+    "gcv-0115",
+    "gcv-0116",
+    "gcv-0117",
+    "gcv-0118",
+    "gcv-0119",
+    "gcv-0120",
+    "gcv-0121",
+    "gcv-0122",
+    "gcv-0123",
+    "gcv-0124",
+    "gcv-0125",
+    "gcv-0126",
+    "gcv-0127",
+    "gcv-0128",
+    "gcv-0129",
+    "gcv-0130",
+    "gcv-0131",
+    "gcv-0132",
+    "gcv-0133",
+    "gcv-0134",
+    "gcv-0135",
+    "gcv-0136",
+    "gcv-0137",
+    "gcv-0138",
+    "gcv-0139",
+    "gcv-0140",
+    "gcv-0141",
+    "gcv-0142",
+    "gcv-0143",
+    "gcv-0145",
+    "gcv-0148",
+    "gcv-0149",
+    "gcv-0150",
+    "gcv-0151",
+    "gcv-0153",
+    "gcv-0154",
+    "gcv-0156",
+    "gcv-0157",
+    "gcv-0160",
+    "gcv-0161",
+    "gcv-0163",
+    "gcv-0164",
+    "gcv-0165",
+    "gcv-0166",
+    "gcv-0167",
+    "gcv-0168",
+    "gcv-0169",
+    "gcv-0170",
+    "gcv-0171",
+    "gcv-0172",
+    "gcv-0173",
+    "gcv-0174",
+    "gcv-0175",
+    "gcv-0177",
+    "gcv-0178",
+    "gcv-0179",
+    "gcv-0180",
+    "gcv-0181",
+    "gcv-0182",
+    "gcv-0183",
+    "gcv-0185",
+    "gcv-0186",
+    "gcv-0187",
+    "gcv-0189",
+    "gcv-0191",
+    "gcv-0192",
+    "gcv-0194",
+    "gcv-0195",
+    "gcv-0196",
+    "gcv-0197",
+    "gcv-0198",
+    "gcv-0199",
+    "gcv-0200",
+    "gcv-0201",
+    "gcv-0202",
+    "gcv-0203",
+    "gcv-0204",
+    "gcv-0205",
+    "gcv-0206",
+    "gcv-0207",
+    "gcv-0208",
+    "gcv-0209",
+    "gcv-0210",
+    "gcv-0211",
+    "gcv-0212",
+    "gcv-0213",
+    "gcv-0214",
+    "gcv-0217",
+    "gcv-0218",
+    "gcv-0219",
+    "gcv-0220",
+    "gcv-0221",
+    "gcv-0222",
+    "gcv-0223",
+    "gcv-0224",
+    "gcv-0225",
+    "gcv-0226",
+    "gcv-0227",
+    "gcv-0228",
+    "gcv-0231",
+    "gcv-0232",
+    "gcv-0233",
+    "gcv-0234",
+    "gcv-0235",
+    "gcv-0236",
+    "gcv-0237",
+    "gcv-0238",
+    "gcv-0239",
+    "gcv-0240",
+    "gcv-0241",
+    "gcv-0242",
+    "gcv-0243",
+    "gcv-0244",
+    "gcv-0245",
+    "gcv-0246",
+    "gcv-0247",
+    "gcv-0248",
+    "gcv-0249",
+    "gcv-0250",
+    "gcv-0251",
+    "gcv-0252",
+    "gcv-0253",
+    "gcv-0254",
+    "gcv-0255",
+    "gcv-0256",
+    "gcv-0257",
+    "gcv-0258",
+    "gcv-0259",
+    "gcv-0260",
+    "gcv-0261",
+    "gcv-0262",
+    "gcv-0263",
+    "gcv-0264",
+    "gcv-0265",
+    "gcv-0269",
+    "gcv-0270",
+    "gcv-0271",
+    "gcv-0272",
+    "gcv-0273",
+    "gcv-0274",
+    "gcv-0275",
+    "gcv-0276",
+    "gcv-0277",
+    "gcv-0279",
+    "gcv-0280",
+    "gcv-0281",
+    "gcv-0282",
+    "gcv-0283",
+    "gcv-0285",
+    "gcv-0286",
+    "gcv-0287",
+    "gcv-0288",
+    "gcv-0289",
+    "gcv-0290",
+    "gcv-0291",
+    "gcv-0292",
+    "gcv-0293",
+    "gcv-0294",
+    "gcv-0295",
+    "gcv-0296",
+    "gcv-0297",
+    "gcv-0298",
+    "gcv-0299",
+    "gcv-0300",
+    "gcv-0301",
+    "gcv-0302",
+    "gcv-0303",
+    "gcv-0304",
+    "gcv-0305",
+    "gcv-0306",
+    "gcv-0307",
+    "gcv-0308",
+    "gcv-0309",
+    "gcv-0310",
+    "gcv-0311",
+    "gcv-0312",
+    "gcv-0314",
+    "gcv-0315",
+    "gcv-0316",
+    "gcv-0317",
+    "gcv-0318",
+    "gcv-0325",
+    "gcv-0328",
+    "gcv-0329",
+    "gcv-0335",
+    "gcv-0339",
+    "gcv-0341",
+    "gcv-0342",
+    "gcv-0344",
+    "gcv-0346",
+    "gcv-0347",
+    "gcv-0348",
+    "gcv-0349",
+    "gcv-0350",
+    "gcv-0351",
+    "gcv-0352",
+    "gcv-0353",
+    "gcv-0354",
+    "gcv-0357",
+    "gcv-0358",
+    "gcv-0360",
+    "gcv-0361",
+    "gcv-0362",
+    "gcv-0363",
+    "gcv-0364",
+    "gcv-0366",
+    "gcv-0368",
+    "gcv-0370",
+    "gcv-0371",
+    "gcv-0372",
+    "gcv-0373",
+    "gcv-0374",
+    "gcv-0375",
+    "gcv-0376",
+    "gcv-0377",
+    "gcv-0378",
+    "gcv-0379",
+    "gcv-0380",
+    "gcv-0381",
+    "gcv-0382",
+    "gcv-0383",
+    "gcv-0384",
+    "gcv-0385",
+    "gcv-0386",
+    "gcv-0387",
+    "gcv-0388",
+    "gcv-0389",
+    "gcv-0390",
+    "gcv-0391",
+    "gcv-0392",
+    "gcv-0393",
+    "gcv-0394",
+    "gcv-0395",
+    "gcv-0396",
+    "gcv-0397",
+    "gcv-0400",
+    "gcv-0401",
+    "gcv-0402",
+    "gcv-0403",
+    "gcv-0404",
+    "gcv-0407",
+    "gcv-0408",
+    "gcv-0409",
+    "gcv-0410",
+    "gcv-0412",
+    "gcv-0414",
+    "gcv-0415",
+    "gcv-0416",
+    "gcv-0417",
+    "gcv-0418",
+    "gcv-0419",
+    "gcv-0420",
+    "gcv-0421",
+    "gcv-0422",
+    "gcv-0423",
+    "gcv-0424",
+    "gcv-0425",
+    "gcv-0426",
+    "gcv-0427",
+    "gcv-0428",
+    "gcv-0429",
+    "gcv-0430",
+    "gcv-0431",
+    "gcv-0432",
+    "gcv-0433",
+    "gcv-0434",
+    "gcv-0435",
+    "gcv-0436",
+    "gcv-0437",
+    "gcv-0438",
+    "gcv-0439",
+    "gcv-0440",
+    "gcv-0441",
+    "gcv-0442",
+    "gcv-0443",
+    "gcv-0444",
+    "gcv-0445",
+    "gcv-0446",
+    "gcv-0447",
+    "gcv-0448",
+    "gcv-0449",
+    "gcv-0450",
+    "gcv-0451",
+    "gcv-0452",
+    "gcv-0453",
+    "gcv-0454",
+    "gcv-0455",
+    "gcv-0456",
+    "gcv-0457",
+    "gcv-0458",
+    "gcv-0459",
+    "gcv-0460",
+    "gcv-0461",
+    "gcv-0462",
+    "gcv-0463",
+    "gcv-0464",
+    "gcv-0465",
+    "gcv-0466",
+    "gcv-0467",
+    "gcv-0468",
+    "gcv-0469",
+    "gcv-0470",
+    "gcv-0471",
+    "gcv-0472",
+    "gcv-0473",
+    "gcv-0474",
+    "gcv-0475",
+    "gcv-0476",
+    "gcv-0477",
+    "gcv-0478",
+    "gcv-0479",
+    "gcv-0480",
+    "gcv-0481",
+    "gcv-0483",
+    "gcv-0484",
+    "gcv-0485",
+    "gcv-0486",
+    "gcv-0487",
+    "gcv-0488",
+    "gcv-0489",
+    "gcv-0490",
+    "gcv-0491",
+    "gcv-0492",
+    "gcv-0494",
+    "gcv-0495",
+    "gcv-0496",
+    "gcv-0497",
+    "gcv-0498",
+    "gcv-0499",
+    "gcv-0500"
+  ],
+  "ambiguous": [],
+  "legacyDuplicates": [],
+  "nearMatchesKeptSeparate": [
+    {
+      "id": "gcv-0236",
+      "lemma": "wahrscheinlich",
+      "pos": "adverb",
+      "legacyWord": "wahrscheinlich",
+      "legacyPos": "Прикметник",
+      "reason": "Different part of speech; retained separately"
+    },
+    {
+      "id": "gcv-0335",
+      "lemma": "Essen",
+      "pos": "noun",
+      "legacyWord": "essen",
+      "legacyPos": "Дієслово",
+      "reason": "Different part of speech; retained separately"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+/* Data, migration and renderer regression checks, without network dependencies. */
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
+const seed=JSON.parse(read('gcv-source.json'));
+const legacySaved={level:'B2',levelOnly:true,selected:['Haus','gehen'],paper:'A5',highlightCases:false,highlightEndings:false,translations:false,unknownFutureSetting:{keep:true}};
+const storage=new Map([['fundament-v1',JSON.stringify(legacySaved)],['fundament-language','en']]);
+const c={URL,Date,location:{href:'https://example.com/?lang=en',hash:'#grundwortschatz'},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},history:{replaceState(){}}};c.window=c;vm.createContext(c);
+const files=['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','languages.js','gcv-ui.js','library.js'];
+for(const f of files)vm.runInContext(read(f),c,{filename:f});
+const app=read('app.js'),run=s=>vm.runInContext(s,c);vm.runInContext(app.slice(0,app.indexOf('const renderers=')),c);
+assert.deepEqual(JSON.parse(JSON.stringify(c.GCV_DATA)),seed,'Generated data must match supplied JSON');
+assert.equal(seed.entries.length,500);assert.equal(new Set(seed.entries.map(e=>c.GCV.key(e.lemma,e.pos))).size,500);assert.equal(new Set(seed.entries.map(e=>e.id)).size,500);
+for(const e of seed.entries){assert(e.translation_uk&&e.lemma&&e.pos&&e.learning_order>0);if(e.pos==='noun')assert(['der','die','das'].includes(e.article));for(const lang of ['en','ru'])assert(c.GCV_TRANSLATIONS[e.id][lang].trim());}
+assert.equal(seed.patterns.length,20);assert.equal(seed.examples.length,10);assert(seed.examples.every(e=>e.closed_vocabulary_verified===false));
+for(const e of [...seed.patterns,...seed.examples])for(const lang of ['en','ru'])assert(c.GCV_TRANSLATIONS[e.id][lang]);
+for(const n of [100,300,500])assert.equal(c.GCV.visible({limit:n}).length,n);
+const first=c.GCV.visible({limit:100}).map(x=>x.entry.id);const middle=new Set(c.GCV.visible({limit:300}).map(x=>x.entry.id));assert(first.every(id=>middle.has(id)));
+const legacyJSON=JSON.stringify(c.FUNDAMENT.words),fresh=c.GCV.build(c.FUNDAMENT.words,[seed]),again=c.GCV.build(c.FUNDAMENT.words,[seed,seed]);
+assert.equal(fresh.records.length,again.records.length);assert.equal(again.byExternalId.size,500);assert.equal(JSON.stringify(c.FUNDAMENT.words),legacyJSON,'No legacy rows were changed');
+assert.equal(c.FUNDAMENT.words.length,240);assert.equal(fresh.report.legacyDuplicates.length,0);
+for(const match of fresh.report.merged){const r=fresh.byExternalId.get(match.id);assert(r.legacy.length);const e=seed.entries.find(e=>e.id===match.id);for(const w of r.legacy){assert(r.translations.uk.includes(w[3]));if(e.pos==='noun')assert.equal(e.article,w[1]);}assert(r.translations.uk.includes(e.translation_uk));}
+assert.notEqual(fresh.byExternalId.get('gcv-0022'),fresh.byExternalId.get('gcv-0103'),'sein verb and determiner stay separate');
+assert.notEqual(fresh.byExternalId.get('gcv-0146'),fresh.byExternalId.get('gcv-0335'),'essen verb and Essen noun stay separate');
+const future={entries:[{id:'gcv-0501',lemma:'Erweiterung',display_de:'die Erweiterung',pos:'noun',article:'die',translation_uk:'розширення',learning_order:501,tier:4}]};
+const expanded=c.GCV.build(c.FUNDAMENT.words,[seed,future]);assert.equal(expanded.byExternalId.size,501);assert.equal(expanded.byExternalId.get('gcv-0027').id,fresh.byExternalId.get('gcv-0027').id);
+assert.throws(()=>c.GCV.build(c.FUNDAMENT.words,[seed,{entries:[{...seed.entries[0],lemma:'different'}]}]),/Conflicting external ID/);
+for(const q of ['groß','gross','GROß','gro\u0308ß'])assert(c.GCV.visible({limit:500,query:q}).some(x=>x.entry.lemma==='groß'),q);
+for(const [q,lemma] of [['вода','Wasser'],['water','Wasser'],['вода','Wasser'],['лёгкий','leicht']])assert(c.GCV.visible({limit:500,query:q}).some(x=>x.entry.lemma===lemma),q);
+assert(c.GCV.visible({limit:500,pos:'noun'}).every(x=>x.entry.pos==='noun'));
+const category=seed.entries[0].category_uk;assert(c.GCV.visible({limit:500,category}).every(x=>x.entry.category_uk===category));
+run("persist();gcvState.limit=500;gcvState.selected.add('gcv-0027');gcvUpdateStatus('gcv-0027','known');gcvState.drafts['de-uk:uk:gcv-0027']='іти';saveGCV();");
+const after=JSON.parse(storage.get('fundament-v1'));for(const [k,v] of Object.entries(legacySaved))assert.deepEqual(after[k],v,'Lost legacy field '+k);
+const savedGCV=JSON.parse(storage.get('fundament-gcv-v1'));assert(savedGCV.selected.includes('gcv-0027'));assert.equal(savedGCV.progress['gcv-0027'].status,'known');assert.equal(savedGCV.drafts['de-uk:uk:gcv-0027'],'іти');
+run("state.query='';gcvState.limit=500;gcvState.view='cards'");
+const strip=s=>s.replace(/<[^>]*>/g,' ').replace(/&[^;]+;/g,' ');
+for(const lang of ['uk','en','de','ru']){
+ c.I18N.setLanguage(lang);
+ for(const paper of ['A4','A5']){
+  run('state.paper='+JSON.stringify(paper));
+  const count=paper==='A5'?5:10;
+  for(let page=0;page<500/count;page++){
+   run('gcvState.page='+page);const html=run('renderGCV()');assert.equal((html.match(/data-gcv-id=/g)||[]).length,count);
+   if(['en','de'].includes(lang))assert(!/[А-Яа-яІіЇїЄєҐґ]/.test(strip(html)),'Untranslated '+lang+' '+page);
+   if(lang==='ru')assert(!/[іІїЇєЄґҐ]/.test(strip(html)),'Ukrainian in Russian '+page);
+  }
+ }
+ run("gcvState.view='reference';gcvState.page=0");for(let page=0;page<10;page++){run('gcvState.page='+page);const html=run('renderGCV()');if(['en','de'].includes(lang))assert(!/[А-Яа-яІіЇїЄєҐґ]/.test(strip(html)),'Reference '+lang);}
+ run("gcvState.view='practice';gcvState.index=0;gcvState.revealed=true");
+ for(const mode of ['de-uk','uk-de','sentence','explain']){run('gcvState.mode='+JSON.stringify(mode));const html=run('renderGCV()');assert(html.includes('gcv-answer')&&html.includes('gcv-answer\"'),'Exercise '+mode);}
+ run("gcvState.view='cards'");
+}
+// Rehydration, corrupted/blocked storage, and storage writes never alter legacy progress.
+for(const value of [storage.get('fundament-gcv-v1'),'null','[]','broken']){
+ const fixture={GCV_DATA:c.GCV_DATA,localStorage:{getItem:()=>value,setItem(){}}};fixture.window=fixture;vm.createContext(fixture);vm.runInContext(read('gcv-ui.js'),fixture);assert(vm.runInContext('gcvState.selected instanceof Set',fixture));if(value===storage.get('fundament-gcv-v1'))assert.equal(vm.runInContext("gcvState.progress['gcv-0027'].status",fixture),'known');
+}
+const blocked={GCV_DATA:c.GCV_DATA,localStorage:{getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}}};blocked.window=blocked;vm.createContext(blocked);vm.runInContext(read('gcv-ui.js'),blocked);vm.runInContext('saveGCV()',blocked);
+// Existing routes plus the new route resolve without changing the old selected words.
+run("render=()=>{};window.scrollTo=()=>{};document={querySelector:()=>({value:''})}");
+vm.runInContext(app.slice(app.indexOf('function route(){'),app.indexOf("$('#search').addEventListener")),c);
+for(const id of [...c.FUNDAMENT.modules.map(m=>m.id),...c.SHEET_LIBRARY.sheets.map(s=>'sheet/'+s.id)]){c.location.hash='#'+id;run('route()');assert.equal(run('state.module'),id.startsWith('sheet/')?'ready':id);}
+const near=seed.entries.flatMap(e=>c.FUNDAMENT.words.filter(w=>c.GCV.normalise(w[0])===c.GCV.normalise(e.lemma)&&!fresh.byExternalId.get(e.id).legacy.includes(w)).map(w=>({id:e.id,lemma:e.lemma,pos:e.pos,legacyWord:w[0],legacyPos:w[8],reason:'Different part of speech; retained separately'})));
+if(process.argv.includes('--report'))fs.writeFileSync(path.join(__dirname,'gcv-import-report.json'),JSON.stringify({seedEntries:500,legacyEntries:240,canonicalEntries:fresh.records.length,merged:fresh.report.merged,newIds:fresh.report.added,ambiguous:fresh.report.ambiguous,legacyDuplicates:fresh.report.legacyDuplicates,nearMatchesKeptSeparate:near},null,2)+'\n');
+console.log(`Passed GCV: 500 entries, cumulative 100/300/500; ${fresh.report.merged.length} merged, ${fresh.report.added.length} new; 4 languages, all card pages A4/A5; 4 practice modes; 20 patterns/10 definitions; idempotency, extension, old routes, storage preservation and rehydration.`);

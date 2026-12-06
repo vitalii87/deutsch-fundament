@@ -39,7 +39,7 @@ function annotateGrammar(root){
       for(const mark of GRAMMAR.examples.get(match[0])){
         fragment.append(match[0].slice(offset,mark.start));
         const span=document.createElement('span');span.className=`grammar-phrase ${mark.gender}`;span.dataset.case=mark.case;
-        span.title=mark.case+(mark.gender?' · '+genderNames[mark.gender]:'');span.append(mark.text);
+        span.title=I18N.t(mark.case+(mark.gender?' · '+genderNames[mark.gender]:''));span.append(mark.text);
         const badge=document.createElement('small');badge.className='case-badge';badge.textContent=mark.short;badge.setAttribute('aria-label',mark.case);span.append(badge);fragment.append(span);
         offset=mark.start+mark.text.length;
       }

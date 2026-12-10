@@ -5,7 +5,7 @@ const seed=JSON.parse(read('gcv-source.json'));
 const legacySaved={level:'B2',levelOnly:true,selected:['Haus','gehen'],paper:'A5',highlightCases:false,highlightEndings:false,translations:false,unknownFutureSetting:{keep:true}};
 const storage=new Map([['fundament-v1',JSON.stringify(legacySaved)],['fundament-language','en']]);
 const c={URL,Date,location:{href:'https://example.com/?lang=en',hash:'#grundwortschatz'},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},history:{replaceState(){}}};c.window=c;vm.createContext(c);
-const files=['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','languages.js','gcv-ui.js','library.js'];
+const files=['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','dtz-sheets.js','dtz.js','dtz-practice.js','languages.js','gcv-ui.js','dtz-ui.js','library.js'];
 for(const f of files)vm.runInContext(read(f),c,{filename:f});
 const app=read('app.js'),run=s=>vm.runInContext(s,c);vm.runInContext(app.slice(0,app.indexOf('const renderers=')),c);
 assert.deepEqual(JSON.parse(JSON.stringify(c.GCV_DATA.entries.slice(0,500))),seed.entries,'Original entries must remain byte-equivalent after parsing');

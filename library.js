@@ -46,6 +46,7 @@ function renderLevelPanel(){
   document.body.classList.toggle('ready-view',state.module==='ready');
   document.body.classList.toggle('gcv-view',state.module==='grundwortschatz');
   document.body.classList.toggle('dictionary-view',state.module==='dictionary');
+  document.body.classList.toggle('dtz-view',state.module==='dtz');
   document.body.classList.toggle('paper-preview',state.module==='ready'&&state.paperPreview);
   $('#level-panel').hidden=!['library','ready','dictionary'].includes(state.module);
   $('.level-label').textContent=state.module==='grundwortschatz'?'GCV-'+gcvState.limit:state.levelFilter==='all'?'A1–C1':state.levelFilter;

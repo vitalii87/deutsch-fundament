@@ -4,7 +4,7 @@ const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
 const c={URL,location:{href:'https://example.com/?lang=en'},localStorage:{getItem:()=>null,setItem:()=>{}},history:{replaceState:()=>{}}};
 c.window=c;
 vm.createContext(c);
-for(const name of ['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','languages.js','gcv-ui.js','library.js'])vm.runInContext(read(name),c);
+for(const name of ['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','dtz-sheets.js','dtz.js','dtz-practice.js','languages.js','gcv-ui.js','dtz-ui.js','library.js'])vm.runInContext(read(name),c);
 const app=read('app.js');vm.runInContext(app.slice(0,app.indexOf('const renderers=')),c);
 const check=(code)=>vm.runInContext(code,c);
 for(const lang of ['en','de']){
@@ -29,7 +29,7 @@ for(const lang of ['en','de']){
 check("state.query='';state.filter='Усе'");
 for(const level of ['all',...c.SHEET_LIBRARY.levels]){
  check('state.levelFilter='+JSON.stringify(level));
- assert.equal(check('availableSheets().length'),level==='all'?59:c.SHEET_LIBRARY.sheets.filter(s=>s.level===level).length);
+ assert.equal(check('availableSheets().length'),level==='all'?c.SHEET_LIBRARY.sheets.length:c.SHEET_LIBRARY.sheets.filter(s=>s.level===level).length);
  assert.equal(check('visibleWords().length'),level==='all'?240:c.FUNDAMENT.words.filter(w=>w[7]===level).length);
  assert(check("availableSheets().every(s=>state.levelFilter==='all'||s.level===state.levelFilter)"));
 }

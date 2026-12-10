@@ -21,6 +21,7 @@ jobs:
         run: |
           node verify-languages.cjs
           node verify-gcv.cjs
+          node verify-dtz.cjs
       - name: Prepare public assets
         run: |
           node prepare-pages.cjs

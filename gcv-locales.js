@@ -1,5 +1,7 @@
 /* UI translations are separate from the explicitly Ukrainian seed meanings. */
 window.GCV_LOCALES = {
+ 'Нагору':['Top','Nach oben','Наверх'],
+ 'Повернутися нагору':['Back to top','Zurück nach oben','Вернуться наверх'],
  'Теми й фільтри':['Topics and filters','Themen und Filter','Темы и фильтры'],
  'Фільтри слів і вибір для друку':['Word filters and print selection','Wortfilter und Druckauswahl','Фильтры слов и выбор для печати'],
  'Вигляд і підсвічування':['Appearance and highlighting','Ansicht und Hervorhebung','Вид и подсветка'],

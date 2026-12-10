@@ -142,7 +142,7 @@ function applySettings(){renderLevelPanel();applyHighlights();document.body.clas
 function render(){captureMobilePanels();details=[];filters();const sheet=currentSheet();const mod=state.module==='ready'?{nav:sheet.title,title:sheet.title,subtitle:sheet.description,eyebrow:`ГОТОВИЙ АРКУШ / ${sheet.level}`} : D.modules.find(m=>m.id===state.module);$('#title').textContent=mod.title;$('#subtitle').textContent=mod.subtitle;$('#eyebrow').textContent=mod.eyebrow;$('#nav').innerHTML=D.modules.map(m=>`<a href="#${m.id}" class="${m.id===state.module||(m.id==='library'&&state.module==='ready')?'active':''}" ${m.id===state.module||(m.id==='library'&&state.module==='ready')?'aria-current="page"':''}><span>${m.icon}</span><span>${m.nav}</span></a>`).join('');let html=renderers[state.module]();$('#content').innerHTML=`<div class="print-title"><h1>${mod.nav}</h1><p id="highlight-summary"></p><p>fundament · Німецька з опорою · ${state.module==='grundwortschatz'?'GCV-'+gcvState.limit:state.levelFilter==='all'?'A1–C1':state.levelFilter}${state.filter!=='Усе'?' · '+esc(state.filter):''}${state.query?' · Пошук: '+esc(state.query):''}</p></div>`+html;
   // У великих довідкових таблицях додатково залишаємо лише блоки зі збігом.
   if(state.query&&['articles','pronouns','guide'].includes(state.module)){let count=0;$('#content').querySelectorAll('.sheet').forEach(s=>{if(!matches(s.textContent))s.remove();else count++;});if(!count)$('#content').insertAdjacentHTML('beforeend',empty());}
-  annotateGrammar($('#content'));annotateEndings($('#content'));applySettings();document.title=I18N.t(`${mod.nav} — Fundament`);I18N.apply();
+  annotateGrammar($('#content'));annotateEndings($('#content'));applySettings();document.title=I18N.t(`${mod.nav} — Fundament`);I18N.apply();updateBackToTop();
 }
 function route(){const id=location.hash.slice(1);const block=GCV_DATA.blocks.find(b=>id==='grundwortschatz/'+b.route);if(block)gcvOpenBlock(block.route);const sheet=id.startsWith('sheet/')?SHEET_LIBRARY.sheets.find(s=>s.id===id.slice(6)):null;state.sheetId=sheet?sheet.id:'';state.module=sheet?'ready':block?'grundwortschatz':D.modules.some(m=>m.id===id)?id:'library';state.query='';state.filter='Усе';$('#search').value='';render();window.scrollTo(0,0);}
 $('#search').addEventListener('input',e=>{state.query=e.target.value.trim();render();});
@@ -164,5 +164,10 @@ $('#language').addEventListener('change',e=>{I18N.setLanguage(e.target.value);re
 document.querySelector('.mobile-menu-toggle').addEventListener('click',e=>{const open=e.currentTarget.getAttribute('aria-expanded')!=='true';e.currentTarget.setAttribute('aria-expanded',String(open));document.body.classList.toggle('mobile-menu-open',open);});
 $('#nav').addEventListener('click',e=>{if(e.target.closest('a')){document.body.classList.remove('mobile-menu-open');document.querySelector('.mobile-menu-toggle').setAttribute('aria-expanded','false');}});
 if(typeof window.matchMedia==='function')window.matchMedia('(max-width:700px), (max-height:500px) and (max-width:1000px)').addEventListener('change',()=>applyMobilePanels(true));
+function updateBackToTop(){const button=$('#back-to-top');const words=state.module==='dictionary'||state.module==='grundwortschatz'&&gcvState.view==='cards'&&!gcvState.printPreview;button.hidden=!(isMobileLayout()&&words&&window.scrollY>500);}
+$('#back-to-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+window.addEventListener('scroll',updateBackToTop,{passive:true});
+window.addEventListener('resize',updateBackToTop);
+window.addEventListener('hashchange',()=>{ $('#back-to-top').hidden=true; });
 bindGCV();
 window.addEventListener('hashchange',route);route();

@@ -1,5 +1,11 @@
 /* UI translations are separate from the explicitly Ukrainian seed meanings. */
 window.GCV_LOCALES = {
+ 'Теми й фільтри':['Topics and filters','Themen und Filter','Темы и фильтры'],
+ 'Фільтри слів і вибір для друку':['Word filters and print selection','Wortfilter und Druckauswahl','Фильтры слов и выбор для печати'],
+ 'Вигляд і підсвічування':['Appearance and highlighting','Ansicht und Hervorhebung','Вид и подсветка'],
+ 'Переклад і друк':['Translation and printing','Übersetzung und Druck','Перевод и печать'],
+ 'Фільтри':['Filters','Filter','Фильтры'],
+ 'Друк і вибір слів':['Print and select words','Drucken und Wörter auswählen','Печать и выбор слов'],
  'Усі':['All','Alle','Все'],
  'Рівень матеріалів':['Material level','Niveaustufe','Уровень материалов'],
  'Усі рівні':['All levels','Alle Niveaus','Все уровни'],

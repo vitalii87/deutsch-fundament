@@ -1,3 +1,9 @@
+// Mobile panels keep their UI state across list re-renders, separately from study progress.
+const mobilePanelState={};
+function isMobileLayout(){return typeof window.matchMedia==='function'&&window.matchMedia('(max-width:700px), (max-height:500px) and (max-width:1000px)').matches;}
+function captureMobilePanels(){document.querySelectorAll('.responsive-disclosure').forEach(el=>{if(el.dataset.panelReady)mobilePanelState[el.id]=el.open;});}
+function applyMobilePanels(reset=false){document.querySelectorAll('.responsive-disclosure').forEach(el=>{if(reset||!el.dataset.panelReady){el.open=!isMobileLayout()||(!reset&&!!mobilePanelState[el.id]);el.dataset.panelReady='true';}});}
+function scrollWordList(){const pager=document.querySelector('.gcv-sheet .word-pagination,.dictionary-list .word-pagination');if(pager)pager.scrollIntoView({block:'start',behavior:'auto'});}
 // Відображення готових аркушів. Усі дані доступні локально.
 function currentSheet(){return SHEET_LIBRARY.sheets.find(s=>s.id===state.sheetId);}
 function levelRank(level){return SHEET_LIBRARY.levels.indexOf(level);}
@@ -33,11 +39,13 @@ function renderReadySheet(){
 }
 function ruleDetails(s){return s.more?`<details class="rule-details no-print"><summary>Детальніше про правило</summary><p>${tagged(s.more)}</p><p class="details-print-note">На друк іде коротка нагадувалка вище; розгорнуте пояснення залишається на екрані.</p></details>`:'';}
 function renderLevelPanel(){
+  applyMobilePanels();
   document.querySelectorAll('[data-level]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.level===state.levelFilter)));
   $('#level-note').textContent=state.levelFilter==='all'?'Усі рівні A1–C1':`${I18N.t('Лише рівень')} ${state.levelFilter}`;
   document.body.classList.toggle('library-view',state.module==='library');
   document.body.classList.toggle('ready-view',state.module==='ready');
   document.body.classList.toggle('gcv-view',state.module==='grundwortschatz');
+  document.body.classList.toggle('dictionary-view',state.module==='dictionary');
   document.body.classList.toggle('paper-preview',state.module==='ready'&&state.paperPreview);
   $('#level-panel').hidden=!['library','ready','dictionary'].includes(state.module);
   $('.level-label').textContent=state.module==='grundwortschatz'?'GCV-'+gcvState.limit:state.levelFilter==='all'?'A1–C1':state.levelFilter;

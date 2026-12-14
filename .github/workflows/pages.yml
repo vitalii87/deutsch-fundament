@@ -23,6 +23,7 @@ jobs:
           node verify-gcv.cjs
           node verify-dtz.cjs
           node verify-search.cjs
+          node verify-trainer.cjs
       - name: Prepare public assets
         run: |
           node prepare-pages.cjs

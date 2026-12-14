@@ -5,7 +5,7 @@ const seed=JSON.parse(read('gcv-source.json'));
 const legacySaved={level:'B2',levelOnly:true,selected:['Haus','gehen'],paper:'A5',highlightCases:false,highlightEndings:false,translations:false,unknownFutureSetting:{keep:true}};
 const storage=new Map([['fundament-v1',JSON.stringify(legacySaved)],['fundament-language','en']]);
 const c={URL,Date,location:{href:'https://example.com/?lang=en',hash:'#grundwortschatz'},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},history:{replaceState(){}}};c.window=c;vm.createContext(c);
-const files=['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','dtz-sheets.js','dtz.js','dtz-practice.js','languages.js','gcv-ui.js','dtz-ui.js','library.js'];
+const files=['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','dtz-sheets.js','dtz.js','dtz-practice.js','languages.js','gcv-ui.js','dtz-ui.js','word-search.js','library.js'];
 for(const f of files)vm.runInContext(read(f),c,{filename:f});
 const app=read('app.js'),run=s=>vm.runInContext(s,c);vm.runInContext(app.slice(0,app.indexOf('const renderers=')),c);
 assert.deepEqual(JSON.parse(JSON.stringify(c.GCV_DATA.entries.slice(0,500))),seed.entries,'Original entries must remain byte-equivalent after parsing');
@@ -88,7 +88,7 @@ for(const value of [storage.get('fundament-gcv-v1'),'null','[]','broken']){
 }
 const blocked={GCV_DATA:c.GCV_DATA,localStorage:{getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}}};blocked.window=blocked;vm.createContext(blocked);vm.runInContext(read('gcv-ui.js'),blocked);vm.runInContext('saveGCV()',blocked);
 // Existing routes plus the new route resolve without changing the old selected words.
-run("render=()=>{};window.scrollTo=()=>{};document={querySelector:()=>({value:''})}");
+run("render=()=>{};window.scrollTo=()=>{};document={querySelector:()=>({value:'',setAttribute(){},removeAttribute(){}})}");
 vm.runInContext(app.slice(app.indexOf('function route(){'),app.indexOf("$('#search').addEventListener")),c);
 for(const id of [...c.FUNDAMENT.modules.map(m=>m.id),...c.SHEET_LIBRARY.sheets.map(s=>'sheet/'+s.id)]){c.location.hash='#'+id;run('route()');assert.equal(run('state.module'),id.startsWith('sheet/')?'ready':id);}
 for(const [route,first] of [['501-1000',501],['1-500',1]]){c.location.hash='#grundwortschatz/'+route;run('route()');assert.equal(run('state.module'),'grundwortschatz');assert.equal(run('gcvWords()[0].entry.learning_order'),first);}

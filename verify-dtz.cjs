@@ -4,7 +4,7 @@ const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 const storage=new Map([['fundament-v1','{"selected":["Haus"],"levelFilter":"B1"}'],['fundament-gcv-v1','{"progress":{"gcv-0027":{"status":"known"}}}']]);
 const original=[...storage];
 const c={URL,Date,location:{href:'https://example.com/?lang=uk',hash:'#dtz'},history:{replaceState(){}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}};c.window=c;vm.createContext(c);
-const files=['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','library.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','dtz-sheets.js','dtz.js','dtz-practice.js','languages.js','gcv-ui.js','dtz-ui.js'];for(const f of files)vm.runInContext(read(f),c,{filename:f});
+const files=['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','library.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','dtz-sheets.js','dtz.js','dtz-practice.js','languages.js','gcv-ui.js','dtz-ui.js','word-search.js'];for(const f of files)vm.runInContext(read(f),c,{filename:f});
 const run=s=>vm.runInContext(s,c),data=run('DTZ_DATA');const app=read('app.js');vm.runInContext(app.slice(0,app.indexOf('const renderers=')),c);
 assert.equal(c.SHEET_LIBRARY.sheets.length,64);assert.equal(data.quizzes.length,3);assert.equal(data.letters.length,2);assert.equal(data.pictures.length,2);assert.equal(data.topics.flatMap(t=>t[1]).length,32);
 const ids=new Set(c.SHEET_LIBRARY.sheets.map(s=>s.id));for(const b of data.bases)for(const id of b.links)assert(ids.has(id),id);

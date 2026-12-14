@@ -20,7 +20,7 @@ function gcvOptions(items,current){return items.map(([value,label])=>`<option va
 function gcvBlock(){return GCV_DATA.blocks.find(b=>gcvState.limit>=b.start&&gcvState.limit<=b.end)||GCV_DATA.blocks[0];}
 function gcvOpenBlock(route){const block=GCV_DATA.blocks.find(b=>b.route===route);if(!block)return false;Object.assign(gcvState,{limit:block.end,range:'all',pos:'all',category:'all',status:'all',view:'cards',onlySelected:false,page:0,index:0,revealed:false,printPreview:false});saveGCV();return true;}
 function gcvStart(){return Math.max(gcvBlock().start,gcvState.range==='new'?(gcvLimits.filter(n=>n<gcvState.limit).at(-1)||0)+1:1);}
-function gcvWords(){return GCV.visible({...gcvState,query:state.query}).filter(({entry:e})=>e.learning_order>=gcvStart()&&(!gcvState.onlySelected||gcvState.selected.has(e.id))&&(gcvState.status==='all'||(gcvState.progress[e.id]?.status||'new')===gcvState.status));}
+function gcvWords(){return GCV.visible({...gcvState,query:state.query}).filter(({entry:e})=>e.learning_order>=gcvStart()&&(!wordSearchSelection?.entry||wordSearchSelection.entry.id===e.id)&&(!gcvState.onlySelected||gcvState.selected.has(e.id))&&(gcvState.status==='all'||(gcvState.progress[e.id]?.status||'new')===gcvState.status));}
 function gcvPage(words=gcvWords()){const pages=gcvScreenPages(words);gcvState.page=Math.max(0,Math.min(gcvState.page,pages.length-1));return pages[gcvState.page];}
 function gcvPrintItem({record:r,entry:e}){const values=I18N.lang==='uk'?r.translations.uk:[gcvGloss(e),...(['en','ru'].includes(I18N.lang)?r.legacy.map(w=>I18N.t(w[3])):[])];const meaning=[...new Set(values)].filter(s=>s!==e.display_de).join('; ');return `<li data-gcv-print-id="${e.id}"><span class="${e.number==='plural_only_in_this_entry'?'p':genders[e.article]||''}" lang="de">${esc(e.display_de)}</span>${meaning?`<span class="translation gcv-print-gloss" lang="${I18N.lang}"> — ${esc(meaning)}</span>`:''}</li>`;}
 function gcvPrintList(words){return `<ul class="gcv-print-list">${words.map(gcvPrintItem).join('')}</ul>`;}
@@ -116,7 +116,7 @@ function bindGCV(){
     if(fields[el.id]){gcvState[fields[el.id]]=el.id==='gcv-limit'||el.id==='gcv-page-size'&&el.value!=='sheet'?Number(el.value):el.id==='gcv-only-selected'?el.checked:el.value;if(el.id==='gcv-limit')gcvState.category='all';if(el.id!=='gcv-print-scope'){gcvState.page=0;gcvState.index=0;gcvState.revealed=false;}saveGCV();render();}
   });
   document.addEventListener('click',e=>{
-    const stage=e.target.closest('[data-gcv-block]');if(stage){e.preventDefault();gcvOpenBlock(stage.dataset.gcvBlock);state.query='';document.querySelector('#search').value='';location.hash='grundwortschatz/'+stage.dataset.gcvBlock;render();return;}
+    const stage=e.target.closest('[data-gcv-block]');if(stage){e.preventDefault();gcvOpenBlock(stage.dataset.gcvBlock);wordSearchSelection=null;closeWordSearch();state.query='';document.querySelector('#search').value='';location.hash='grundwortschatz/'+stage.dataset.gcvBlock;render();return;}
     const el=e.target.closest('[data-gcv-view],[data-gcv-page],[data-gcv-next],[data-gcv-rate],[data-gcv-train],#gcv-reveal,#gcv-select-page,#gcv-clear-selection,#gcv-print-preview');if(!el)return;
     if(el.id==='gcv-print-preview')gcvState.printPreview=!gcvState.printPreview;
     if(el.dataset.gcvView){gcvState.view=el.dataset.gcvView;gcvState.page=0;gcvState.printPreview=false;}
@@ -129,5 +129,4 @@ function bindGCV(){
     if(el.id==='gcv-clear-selection')gcvState.selected.clear();
     saveGCV();render();if(el.dataset.gcvPage)scrollWordList();
   });
-  document.querySelector('#search').addEventListener('input',()=>{if(state.module==='grundwortschatz'){gcvState.page=0;gcvState.index=0;gcvState.revealed=false;render();}});
 }

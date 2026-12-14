@@ -3,7 +3,7 @@ const mobilePanelState={};
 function isMobileLayout(){return typeof window.matchMedia==='function'&&window.matchMedia('(max-width:700px), (max-height:500px) and (max-width:1000px)').matches;}
 function captureMobilePanels(){document.querySelectorAll('.responsive-disclosure').forEach(el=>{if(el.dataset.panelReady)mobilePanelState[el.id]=el.open;});}
 function applyMobilePanels(reset=false){document.querySelectorAll('.responsive-disclosure').forEach(el=>{if(reset||!el.dataset.panelReady){el.open=!isMobileLayout()||(!reset&&!!mobilePanelState[el.id]);el.dataset.panelReady='true';}});}
-function scrollWordList(){const pager=document.querySelector('.gcv-sheet .word-pagination,.dictionary-list .word-pagination');if(pager)pager.scrollIntoView({block:'start',behavior:'auto'});}
+function scrollWordList(){requestAnimationFrame(()=>{const list=document.querySelector('.gcv-sheet,.dictionary-list');if(!list)return;const pager=list.querySelector('.word-pagination');const top=Math.max(0,window.scrollY+list.getBoundingClientRect().top-12);window.scrollTo({top,behavior:'instant'});if(pager){pager.setAttribute('tabindex','-1');pager.focus({preventScroll:true});}});}
 // Відображення готових аркушів. Усі дані доступні локально.
 function currentSheet(){return SHEET_LIBRARY.sheets.find(s=>s.id===state.sheetId);}
 function levelRank(level){return SHEET_LIBRARY.levels.indexOf(level);}

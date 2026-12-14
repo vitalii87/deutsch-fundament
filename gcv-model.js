@@ -1,7 +1,7 @@
 /* Canonical vocabulary catalogue. Legacy rows remain untouched: saved selections use their labels. */
 window.GCV = (() => {
   const normalise = value => String(value).normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('de');
-  const searchKey = value => normalise(value).replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');
+  const searchKey = value => normalise(value).replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u');
   const kinds = {'Іменник':'noun','Дієслово':'verb','Прикметник':'adjective','Прислівник':'adverb'};
   const key = (lemma,pos) => normalise(lemma)+'|'+pos;
   function build(legacy, datasets) {

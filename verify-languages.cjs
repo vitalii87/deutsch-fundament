@@ -4,9 +4,12 @@ const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
 const c={URL,location:{href:'https://example.com/?lang=en'},localStorage:{getItem:()=>null,setItem:()=>{}},history:{replaceState:()=>{}}};
 c.window=c;
 vm.createContext(c);
-for(const name of ['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','dtz-sheets.js','dtz.js','dtz-practice.js','trainer-data.js','trainer-model.js','languages.js','gcv-ui.js','dtz-ui.js','trainer-ui.js','word-search.js','library.js'])vm.runInContext(read(name),c);
+for(const name of ['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','dtz-sheets.js','dtz.js','dtz-practice.js','trainer-data.js','trainer-model.js','gender-sheet.js','languages.js','gcv-ui.js','dtz-ui.js','trainer-ui.js','word-search.js','library.js'])vm.runInContext(read(name),c);
 const app=read('app.js');vm.runInContext(app.slice(0,app.indexOf('const renderers=')),c);
 const check=(code)=>vm.runInContext(code,c);
+assert(check("tagged('{die Wohnung|f}')").includes('class="f"'));
+assert(!check("tagged('{die Wohnung|f}')").includes('data-case'),'Gender clues must not invent a grammatical case');
+assert(check("tagged('{die Wohnung|Nom|f}')").includes('data-case="Nominativ"'),'Existing case markup must still work');
 for(const lang of ['en','de']){
   c.I18N.setLanguage(lang);
   for(const [source,values] of Object.entries(c.FUNDAMENT_LOCALES)){

@@ -4,9 +4,9 @@ const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 const storage=new Map([['fundament-v1','{"selected":["Haus"],"levelFilter":"B1"}'],['fundament-gcv-v1','{"progress":{"gcv-0027":{"status":"known"}}}']]);
 const original=[...storage];
 const c={URL,Date,location:{href:'https://example.com/?lang=uk',hash:'#dtz'},history:{replaceState(){}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}};c.window=c;vm.createContext(c);
-const files=['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','library.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','dtz-sheets.js','dtz.js','dtz-practice.js','trainer-data.js','trainer-model.js','languages.js','gcv-ui.js','dtz-ui.js','trainer-ui.js','word-search.js'];for(const f of files)vm.runInContext(read(f),c,{filename:f});
+const files=['data.js','vocabulary.js','grammar.js','sheets.js','more-sheets.js','extra-sheets.js','library.js','locales.js','russian.js','gcv-data.js','gcv-model.js','gcv-translations.js','gcv-practice-translations.js','gcv-locales.js','dtz-sheets.js','dtz.js','dtz-practice.js','trainer-data.js','trainer-model.js','gender-sheet.js','languages.js','gcv-ui.js','dtz-ui.js','trainer-ui.js','word-search.js'];for(const f of files)vm.runInContext(read(f),c,{filename:f});
 const run=s=>vm.runInContext(s,c),data=run('DTZ_DATA');const app=read('app.js');vm.runInContext(app.slice(0,app.indexOf('const renderers=')),c);
-assert.equal(c.SHEET_LIBRARY.sheets.length,64);assert.equal(data.quizzes.length,3);assert.equal(data.letters.length,2);assert.equal(data.pictures.length,2);assert.equal(data.topics.flatMap(t=>t[1]).length,32);
+assert.equal(c.SHEET_LIBRARY.sheets.length,65);assert.equal(data.quizzes.length,3);assert.equal(data.letters.length,2);assert.equal(data.pictures.length,2);assert.equal(data.topics.flatMap(t=>t[1]).length,32);
 const ids=new Set(c.SHEET_LIBRARY.sheets.map(s=>s.id));for(const b of data.bases)for(const id of b.links)assert(ids.has(id),id);
 // Independently reviewed answer keys: no grade should depend on truthy option indices.
 const keys={grammar:[0,0,0,1,2,1,1,1,2,1],sentences:[0,1,1,0,1,2,1,2,0,1],text:[1,2,1,1,2,1,0,0,1,1]};
@@ -18,4 +18,4 @@ const persisted=JSON.parse(storage.get('fundament-dtz-v1'));assert.equal(persist
 const reloaded={DTZ_DATA:data,localStorage:c.localStorage};reloaded.window=reloaded;vm.createContext(reloaded);vm.runInContext(read('dtz-ui.js'),reloaded);assert.equal(vm.runInContext('dtzState.drafts.heating',reloaded),persisted.drafts.heating,'Draft reload');
 const blocked={DTZ_DATA:data,localStorage:{getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}}};blocked.window=blocked;vm.createContext(blocked);vm.runInContext(read('dtz-ui.js'),blocked);vm.runInContext('saveDTZ()',blocked);
 assert.equal(run("dtzCount('  Ich lerne Deutsch.  ')"),3);assert.equal(run("dtzGrade('unknown')"),null);
-console.log('Passed DTZ: 30 reviewed answers; grading, missing answers, 4 languages, 64 sheet links, 2 letters/2 pictures, 32 phrase patterns, isolated storage, draft reload, HTML escaping and blocked storage.');
+console.log('Passed DTZ: 30 reviewed answers; grading, missing answers, 4 languages, 65 sheet links, 2 letters/2 pictures, 32 phrase patterns, isolated storage, draft reload, HTML escaping and blocked storage.');

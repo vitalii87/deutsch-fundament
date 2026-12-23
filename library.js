@@ -11,9 +11,9 @@ function availableSheets(){return SHEET_LIBRARY.sheets.filter(s=>state.levelFilt
 function tagged(text){
   text=I18N.t(text);
   let out='',end=0;
-  for(const m of String(text).matchAll(/\{([^|{}]+)\|(Nom|Akk|Dat|Gen)(?:\|([mfnp]))?\}/g)){
-    out+=esc(text.slice(end,m.index));const kind=GRAMMAR.cases[m[2]],gender=m[3]||'';
-    out+=`<span class="grammar-phrase ${gender}" data-case="${kind}" title="${kind}">${esc(m[1])}<small class="case-badge" aria-label="${kind}">${m[2]}</small></span>`;end=m.index+m[0].length;
+  for(const m of String(text).matchAll(/\{([^|{}]+)\|(?:(Nom|Akk|Dat|Gen)(?:\|([mfnp]))?|([mfnp]))\}/g)){
+    out+=esc(text.slice(end,m.index));const kind=GRAMMAR.cases[m[2]],gender=m[3]||m[4]||'';
+    out+=m[4]?`<span class="${gender}" lang="de">${esc(m[1])}</span>`:`<span class="grammar-phrase ${gender}" data-case="${kind}" title="${kind}">${esc(m[1])}<small class="case-badge" aria-label="${kind}">${m[2]}</small></span>`;end=m.index+m[0].length;
   }
   return out+esc(String(text).slice(end));
 }
